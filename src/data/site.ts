@@ -1,0 +1,62 @@
+import type { SiteConfig } from '../types/portfolio';
+
+export const siteConfig: SiteConfig = {
+  ownerName: 'Piyush Tripathi',
+  title: 'Piyush Tripathi | Software Developer Portfolio',
+  description:
+    'Developer portfolio of Piyush Tripathi: Software Developer, contributor across Meshery, Layer5, and Blowhorn, and CSE (Data Science) student.',
+  siteUrl: null,
+  githubUsername: 'piyushtripathi9424',
+  githubUrl: 'https://github.com/piyushtripathi9424',
+  linkedinUrl: 'https://www.linkedin.com/in/piyushtripathi29/',
+  leetcodeUrl: 'https://leetcode.com/u/PiyushTripathi2910/',
+  codeforcesUrl: 'https://codeforces.com/profile/PiyushTripathi',
+  email: 'piyush.tripathi4346@gmail.com',
+  resumePdfPath: null,
+  loaderText: 'PREPARING TO ENTER THE KINGDOM...',
+  navItems: [
+    { id: 'home', label: 'Home', href: '#home' },
+    { id: 'about', label: 'About', href: '#about' },
+    { id: 'year-1', label: 'Year 1', href: '#year-1' },
+    { id: 'attributes', label: 'Attributes', href: '#attributes' },
+    { id: 'projects', label: 'Projects', href: '#projects' },
+    { id: 'covenants', label: 'Covenants', href: '#covenants' },
+    { id: 'summon', label: 'Summon', href: '#summon' },
+  ],
+  hero: {
+    headline: 'THE AGE OF FIRE IS NOT OVER.',
+    nameLine: 'I am Piyush Tripathi.',
+    roleLine: 'Software Developer · CSE (Data Science)',
+    tagline: 'Forging solutions through code, one challenge at a time.',
+    primaryCta: 'Begin the Journey',
+    secondaryCta: 'View My Work',
+    scrollCue: 'DESCEND INTO THE UNKNOWN',
+  },
+  about: {
+    label: 'About',
+    heading: 'THE BEARER OF THE CURSE',
+    portraitImagePath: '/images/portrait.jpg',
+    portraitAlt: 'Portrait of Piyush Tripathi dressed in a black suit and tie inside the dark cathedral alcove',
+    epigraph: '“What is forged in silence and fire endures through the long night.”',
+    paragraphs: [
+      'I am Piyush Tripathi, a Computer Science and Engineering student specializing in Data Science. I build full-stack web software, explore backend systems, sharpen data structures and algorithms, and contribute to production open-source tooling.',
+      'Like obsidian and Valyrian steel tempered across the realm, reliable engineering is earned through discipline. Across Meshery, Layer5, and Blowhorn, I collaborate with maintainers to ship UI and schema fixes, streamline developer workflows, review pull requests, and strengthen reliability across public repositories.',
+    ],
+    profileTitle: 'Maester’s Ledger · Citadel Archive',
+    profileFields: [
+      { label: 'Class', value: 'Software Developer' },
+      { label: 'Discipline', value: 'CSE (Data Science)' },
+      { label: 'Valyrian Steel', value: 'C++, TypeScript, Python' },
+      { label: 'Sworn Houses', value: 'Meshery, Layer5 & Blowhorn' },
+    ],
+  },
+  contact: {
+    label: 'Contact',
+    heading: 'EVERY AGE MUST COME TO AN END.',
+    rookeryLabel: 'Rookery Dispatch · Send a Raven',
+    body: 'Have a quest worth undertaking? Let us build something meaningful together.',
+    primaryCta: 'SUMMON ME',
+    footerLine: 'Forged by Piyush Tripathi | Software Developer Portfolio',
+    footerOath: 'When fire fades and winter gathers, clean code endures.',
+  },
+};

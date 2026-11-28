@@ -1,0 +1,148 @@
+{
+  "username": "piyushtripathi9424",
+  "asOf": "2026-11-27",
+  "mergedCount": 20,
+  "reviewedCount": 46,
+  "recentMergedPRs": [
+    {
+      "number": 1,
+      "title": "feat: initialize Blowhorn repository template with workflows, labels, templates, and agent skills",
+      "url": "https://github.com/blowhorn-ai/repo-template/pull/1",
+      "repo": "blowhorn-ai/repo-template",
+      "mergedAt": "2026-11-26"
+    },
+    {
+      "number": 8282,
+      "title": "[Kanvas] Fix missing documentation links for Timeline (DVR) and Service Performance cards (#8094)",
+      "url": "https://github.com/layer5io/layer5/pull/8282",
+      "repo": "layer5io/layer5",
+      "mergedAt": "2026-11-06"
+    },
+    {
+      "number": 8220,
+      "title": "[CaseStudyBanner] Fix text overlap with ribbon on medium viewports",
+      "url": "https://github.com/layer5io/layer5/pull/8220",
+      "repo": "layer5io/layer5",
+      "mergedAt": "2026-11-06"
+    },
+    {
+      "number": 8310,
+      "title": "[UI] Improve vertical alignment of Related Resources card thumbnails",
+      "url": "https://github.com/layer5io/layer5/pull/8310",
+      "repo": "layer5io/layer5",
+      "mergedAt": "2026-11-04"
+    },
+    {
+      "number": 3058,
+      "title": "Fix: Enforce maximum size for adopter logos to prevent layout overflow",
+      "url": "https://github.com/meshery/meshery.io/pull/3058",
+      "repo": "meshery/meshery.io",
+      "mergedAt": "2026-10-14"
+    },
+    {
+      "number": 1218,
+      "title": "fix(organization_smtp): add unsupported auth mechanism outcome",
+      "url": "https://github.com/meshery/schemas/pull/1218",
+      "repo": "meshery/schemas",
+      "mergedAt": "2026-10-13"
+    },
+    {
+      "number": 8087,
+      "title": "fix: remove nested anchors in AdventuresVol and HandbookCard",
+      "url": "https://github.com/layer5io/layer5/pull/8087",
+      "repo": "layer5io/layer5",
+      "mergedAt": "2026-10-13"
+    },
+    {
+      "number": 8107,
+      "title": "fix: inconsistent alignment of feature points in For Learners on mobile",
+      "url": "https://github.com/layer5io/layer5/pull/8107",
+      "repo": "layer5io/layer5",
+      "mergedAt": "2026-09-29"
+    },
+    {
+      "number": 8081,
+      "title": "fix: correct Academy SVG visibility in light mode and card rendering",
+      "url": "https://github.com/layer5io/layer5/pull/8081",
+      "repo": "layer5io/layer5",
+      "mergedAt": "2026-09-26"
+    },
+    {
+      "number": 8044,
+      "title": "fix: add opengraph image for sistent project page",
+      "url": "https://github.com/layer5io/layer5/pull/8044",
+      "repo": "layer5io/layer5",
+      "mergedAt": "2026-09-21"
+    },
+    {
+      "number": 20969,
+      "title": "fix(ui): use latest filter values when applying design table filters",
+      "url": "https://github.com/meshery/meshery/pull/20969",
+      "repo": "meshery/meshery",
+      "mergedAt": "2026-08-21"
+    },
+    {
+      "number": 2891,
+      "title": "[UI] Fix unexpected page zoom when clicking Meshery logo on mobile #2887",
+      "url": "https://github.com/meshery/meshery.io/pull/2891",
+      "repo": "meshery/meshery.io",
+      "mergedAt": "2026-08-20"
+    },
+    {
+      "number": 1165,
+      "title": "[Docs] Fix alignment of Be Recognized card background illustration",
+      "url": "https://github.com/layer5io/docs/pull/1165",
+      "repo": "layer5io/docs",
+      "mergedAt": "2026-08-04"
+    },
+    {
+      "number": 20586,
+      "title": "[Dashboard] Fix broken Mastering Meshery learning path URL",
+      "url": "https://github.com/meshery/meshery/pull/20586",
+      "repo": "meshery/meshery",
+      "mergedAt": "2026-08-02"
+    },
+    {
+      "number": 7907,
+      "title": "feat(community): add community profile for Maanvi Chetwani",
+      "url": "https://github.com/layer5io/layer5/pull/7907",
+      "repo": "layer5io/layer5",
+      "mergedAt": "2026-07-30"
+    },
+    {
+      "number": 1164,
+      "title": "Fix: Improve visibility of Related Videos carousel navigation (#1163)",
+      "url": "https://github.com/layer5io/docs/pull/1164",
+      "repo": "layer5io/docs",
+      "mergedAt": "2026-07-28"
+    },
+    {
+      "number": 2803,
+      "title": "fix(nav): darken dropdown background for dark theme",
+      "url": "https://github.com/meshery/meshery.io/pull/2803",
+      "repo": "meshery/meshery.io",
+      "mergedAt": "2026-07-28"
+    },
+    {
+      "number": 2804,
+      "title": "chore: add self-paced contributor training links to issue templates",
+      "url": "https://github.com/meshery/meshery.io/pull/2804",
+      "repo": "meshery/meshery.io",
+      "mergedAt": "2026-07-20"
+    },
+    {
+      "number": 2778,
+      "title": "Fix logo and text visibility in light/dark mode",
+      "url": "https://github.com/meshery/meshery.io/pull/2778",
+      "repo": "meshery/meshery.io",
+      "mergedAt": "2026-07-17"
+    },
+    {
+      "number": 20594,
+      "title": "docs: Mark attendance for Piyush Tripathi (week-of-07-09-2026)",
+      "url": "https://github.com/meshery/meshery/pull/20594",
+      "repo": "meshery/meshery",
+      "mergedAt": "2026-07-10"
+    }
+  ]
+}
