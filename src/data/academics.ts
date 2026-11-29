@@ -35,4 +35,12 @@ export const year1Data = {
       note: 'Independent MirAI CGPA (9.01/10) maintained alongside VTU coursework.',
     },
   ] satisfies AcademicTrack[],
+  leadership: {
+    eyebrow: 'Leadership & Activities · Campus',
+    badge: 'Rathinam Institute of Technology',
+    title: 'Vice President · Sports Club',
+    description:
+      'Serve as Vice President of the college sports club, working with members and the club team to support campus athletics and activities.',
+    sports: ['Cricket', 'Basketball', 'Badminton', 'Football', 'Table Tennis', '& More'],
+  },
 };

@@ -81,6 +81,39 @@ export function Year1Section() {
           </OrnateFrame>
         ))}
       </div>
+
+      {year1Data.leadership && (
+        <OrnateFrame className="mt-7" innerClassName="p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 pb-3">
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ember">
+              {year1Data.leadership.eyebrow}
+            </span>
+            <span className="border border-gold/30 bg-bg/85 px-2.5 py-0.5 font-sans text-[11px] font-medium text-gold/95">
+              {year1Data.leadership.badge}
+            </span>
+          </div>
+
+          <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <h3 className="heading-h3 text-parchment">{year1Data.leadership.title}</h3>
+              <p className="mt-2 font-sans text-xs leading-relaxed text-muted-hi sm:text-sm">
+                {year1Data.leadership.description}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end">
+              {year1Data.leadership.sports.map((sport) => (
+                <span
+                  key={sport}
+                  className="border border-border bg-bg/85 px-3 py-1 font-sans text-xs font-medium text-parchment/90"
+                >
+                  {sport}
+                </span>
+              ))}
+            </div>
+          </div>
+        </OrnateFrame>
+      )}
     </Section>
   );
 }
