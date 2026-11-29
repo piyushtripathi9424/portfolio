@@ -9,20 +9,20 @@ const items: RelicProject[] = [
     badgeLabel: 'Live Build',
     isDummySlot: false,
     description:
-      'Full-stack detailing, ceramic coating (9H/10H), PPF armor, and modification platform engineered with interactive booking and customer portal flows.',
+      'Full-stack car detailing and service booking platform with separate Customer and Admin portals, custom JWT + Google sign-in, RBAC, and live bay tracking.',
     highlights: [
-      'Service catalog & studio booking flow across 8 treatments',
-      'Express TypeScript API with Zod validation & Supabase DB',
-      'Smooth Lenis/Motion scroll paired with dark luxury UI',
+      'Custom JWT auth & Google sign-in with role-based access control (RBAC)',
+      'PostgreSQL virtual garage, vehicle uploads & live bay status tracking',
+      'Admin analytics (Recharts) on a Render Blueprint (render.yaml) + UptimeRobot',
     ],
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Supabase'],
+    technologies: ['React 19', 'TypeScript', 'Express 5', 'Supabase', 'Tailwind CSS'],
     repoUrl: 'https://github.com/piyushtripathi9424/Darpex',
     liveUrl: 'https://darpex.onrender.com/',
     imageBasePath: '/images/relics/darpex-studio',
     imageAlt:
       'Gleaming black luxury sports coupe inside a dark stone detailing atelier lit by warm amber overhead strip lights',
     artifactNotes:
-      'Architected the client SPA and companion TypeScript Express backend (config, controllers, middleware, routes) with Zod validation and Supabase integration.',
+      'Engineered client SPA and Express 5 REST API served via a single Render Blueprint (render.yaml), paired with PostgreSQL schema, Recharts analytics, and UptimeRobot checks.',
   },
   {
     id: 'vinayak-portfolio',
@@ -32,20 +32,20 @@ const items: RelicProject[] = [
     badgeLabel: 'Live Build',
     isDummySlot: false,
     description:
-      'Interactive creator portfolio delivered for visual strategist Vinayak Pandey, spotlighting Thumbnail Showcase & Poster galleries, pricing, and inquiry flow.',
+      'Multi-page creator portfolio for visual strategist Vinayak Pandey built with React Router 7, Framer Motion animations, poster gallery, custom cursor, and pricing flow.',
     highlights: [
-      'Thumbnail Showcase & Poster Work galleries with lightbox',
-      'Growth metrics story, workflow stages & pricing presentation',
-      'Light/Dark theme toggle, React Router & Vercel Analytics',
+      'Thumbnail Showcase, Poster Work galleries & interactive lightbox views',
+      'Custom cursor, Framer Motion choreography & Light/Dark theme toggle',
+      'Express 4 static server with dotenv, tsc --noEmit & Vercel Speed Insights',
     ],
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Router', 'Motion'],
+    technologies: ['React 19', 'TypeScript', 'Vite 6', 'Tailwind 4', 'Express 4'],
     repoUrl: 'https://github.com/piyushtripathi9424/vinayak-portfolio',
     liveUrl: 'https://vinayak-portfolio-sandy.vercel.app/',
     imageBasePath: '/images/relics/vinayak-studio',
     imageAlt:
       'Dark editorial visual direction studio desk with amber lighting, geometric grids, and optical prism framing',
     artifactNotes:
-      'Delivered responsive Vite + React TypeScript architecture with dedicated artwork views, Motion transitions, theme switcher, and production deployment.',
+      'Delivered multi-page React 19 + Vite 6 production build served by Express 4 with dotenv config, strict tsc --noEmit verification, and Vercel Speed Insights monitoring.',
   },
   {
     id: 'ssgu-machinery',

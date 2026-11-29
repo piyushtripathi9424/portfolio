@@ -239,12 +239,22 @@ export function AboutSection() {
           </div>
 
           <div className="mt-5 flex flex-wrap gap-3">
-            <RuneButton href="#projects" variant="ember" className="px-5 py-2 text-xs">
-              View Client Work
+            <RuneButton href="#projects" variant="ember" className="px-4 py-2 text-xs whitespace-nowrap">
+              Client Projects
             </RuneButton>
-            <RuneButton href="#covenants" variant="gold" className="px-5 py-2 text-xs">
-              Explore Organizations
+            <RuneButton href="#covenants" variant="gold" className="px-4 py-2 text-xs whitespace-nowrap">
+              Open Source
             </RuneButton>
+            {siteConfig.resumePdfPath && (
+              <RuneButton
+                href={siteConfig.resumePdfPath}
+                download="Piyush_Tripathi_Resume.pdf"
+                variant="subtle"
+                className="px-4 py-2 text-xs whitespace-nowrap"
+              >
+                Resume PDF
+              </RuneButton>
+            )}
           </div>
         </div>
       </div>
