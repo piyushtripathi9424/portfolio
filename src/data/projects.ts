@@ -4,7 +4,7 @@ const items: RelicProject[] = [
   {
     id: 'darpex',
     name: 'Darpex: Automotive Detailing Studio',
-    realmTag: 'Commission I · Bay',
+    realmTag: 'Commission 01 · SaaS Platform',
     motif: 'forge anvil',
     badgeLabel: 'Live Build',
     isDummySlot: false,
@@ -20,14 +20,14 @@ const items: RelicProject[] = [
     liveUrl: 'https://darpex.onrender.com/',
     imageBasePath: '/images/relics/darpex-studio',
     imageAlt:
-      'Gleaming black luxury sports coupe inside a dark stone detailing atelier lit by warm amber overhead strip lights',
+      'Stylized twilight sky-bay automotive detailing platform illuminating an obsidian coupe with turquoise and lime light beams',
     artifactNotes:
       'Engineered client SPA and Express 5 REST API served via a single Render Blueprint (render.yaml), paired with PostgreSQL schema, Recharts analytics, and UptimeRobot checks.',
   },
   {
     id: 'vinayak-portfolio',
     name: 'Vinayak Pandey: Visual Studio',
-    realmTag: 'Commission II · Studio',
+    realmTag: 'Commission 02 · Creator Studio',
     motif: "watchman's lens",
     badgeLabel: 'Live Build',
     isDummySlot: false,
@@ -43,14 +43,14 @@ const items: RelicProject[] = [
     liveUrl: 'https://vinayak-portfolio-sandy.vercel.app/',
     imageBasePath: '/images/relics/vinayak-studio',
     imageAlt:
-      'Dark editorial visual direction studio desk with amber lighting, geometric grids, and optical prism framing',
+      'Cool twilight editorial design desk featuring geometric wireframe monitor and optical glass prism reflections',
     artifactNotes:
       'Delivered multi-page React 19 + Vite 6 production build served by Express 4 with dotenv config, strict tsc --noEmit verification, and Vercel Speed Insights monitoring.',
   },
   {
     id: 'ssgu-machinery',
     name: 'SSGU Machinery: Industrial Platform',
-    realmTag: 'Commission III · Foundry',
+    realmTag: 'Commission 03 · Manufacturing',
     motif: 'iron press',
     badgeLabel: 'Live Build',
     isDummySlot: false,
@@ -66,15 +66,15 @@ const items: RelicProject[] = [
     liveUrl: 'https://ssgu-machinery.onrender.com/',
     imageBasePath: '/images/relics/ssgu-forge',
     imageAlt:
-      'Brushed stainless steel automatic industrial roller and conveyor line inside a dark stone foundry bay lit by warm amber ceiling light strips',
+      'Brushed stainless steel automated industrial conveyor and machining assembly inside a twilight cerulean foundry bay',
     artifactNotes:
       'Built a hash-routed modular SPA with structured machinery catalog datasets, responsive multi-view pages, Lenis smooth scroll, and Render static rewrite rules.',
   },
 ];
 
 export const projectsData = {
-  label: 'Delivered Client Commissions',
-  heading: 'RELICS OF THE JOURNEY',
+  label: '04 · Shipped Client Commissions',
+  heading: 'FEATURED WORK',
   intro:
     'Production web applications designed, engineered, and shipped end-to-end for real clients with live deployments and verifiable repositories.',
   items,

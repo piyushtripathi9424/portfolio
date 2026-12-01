@@ -1,255 +1,204 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { Flame, Menu, X } from 'lucide-react';
+import { FileDown, Menu, X } from 'lucide-react';
 import { siteConfig } from '../../data/site';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import type { SectionId } from '../../types/portfolio';
 import { GitHubIcon, KingdomCrestIcon } from '../ui/BrandIcons';
 
-const SECTION_IDS: SectionId[] = siteConfig.navItems.map((item) => item.id);
-const RAIL_NAV_ITEMS = siteConfig.navItems.filter((item) => item.id !== 'summon');
-const SUMMON_ITEM = siteConfig.navItems.find((item) => item.id === 'summon');
-
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const activeId = useActiveSection(SECTION_IDS);
+  const [scrolled, setScrolled] = useState(false);
   const reducedMotion = useReducedMotion();
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const sectionIds = useMemo(() => siteConfig.navItems.map((item) => item.id), []);
+  const activeId = useActiveSection(sectionIds);
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 280,
+    stiffness: 240,
     damping: 32,
     restDelta: 0.001,
   });
 
-  const toggleButtonRef = useRef<HTMLButtonElement>(null);
-  const drawerRef = useRef<HTMLDivElement>(null);
-
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-  useFocusTrap(menuOpen, drawerRef, closeMenu, toggleButtonRef);
+  useFocusTrap(menuOpen, drawerRef, () => setMenuOpen(false));
 
   useEffect(() => {
-    if (!menuOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [menuOpen]);
-
-  useEffect(() => {
-    let rafId = 0;
-    const updateScroll = () => {
-      rafId = 0;
-      setScrolled(window.scrollY > 36);
-    };
-
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateScroll);
-    };
-
-    updateScroll();
+    const onScroll = () => setScrolled(window.scrollY > 28);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const summonActive = activeId === 'summon';
+  const primaryLinks = siteConfig.navItems.filter((item) => item.id !== 'summon');
 
   return (
-    <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-[60] px-3 pt-[calc(0.65rem+env(safe-area-inset-top))] sm:px-6 lg:px-8">
-        <div
-          className={`pointer-events-auto relative mx-auto flex h-[60px] max-w-6xl items-center justify-between gap-3 overflow-hidden rounded-full border px-3 transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] sm:px-4 ${
-            scrolled
-              ? 'border-gold/25 bg-bg/85 shadow-[0_16px_48px_rgba(0,0,0,0.75)] backdrop-blur-xl'
-              : 'border-white/[0.08] bg-bg-2/70 shadow-[0_12px_36px_rgba(0,0,0,0.5)] backdrop-blur-md'
-          }`}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200 [transition-timing-function:var(--ease-out)] ${
+        scrolled
+          ? 'border-sky-200/18 bg-[#050E1D]/88 backdrop-blur-md shadow-[0_8px_30px_rgba(3,10,22,0.5)]'
+          : 'border-sky-200/10 bg-[#07182E]/58 backdrop-blur-sm'
+      }`}
+    >
+      {/* Top edge scroll telemetry progress line */}
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleX, transformOrigin: '0% 50%' }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-cyan via-lime to-gold"
+      />
+
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <a
+          href="#home"
+          className="inline-flex min-h-[44px] items-center gap-3 pr-2 transition-opacity hover:opacity-90"
         >
-          {/* Left: Monogram & Name */}
+          <span className="flex h-8 w-8 items-center justify-center rounded-[3px] border border-cyan/35 bg-[#081C36]">
+            <KingdomCrestIcon className="h-5 w-5 text-cyan" />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="font-pixel text-[11px] uppercase tracking-[0.2em] text-parchment sm:text-xs">
+              PIYUSH TRIPATHI
+            </span>
+          </span>
+        </a>
+
+        {/* Centered clean tracked navigation inspired by editorial HUD bars */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          {primaryLinks.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                aria-current={isActive ? 'location' : undefined}
+                className={`relative inline-flex min-h-[44px] items-center px-3.5 font-display text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-150 ${
+                  isActive ? 'text-lime' : 'text-muted-hi hover:text-parchment'
+                }`}
+              >
+                {item.label}
+                {isActive &&
+                  (reducedMotion ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3.5 bottom-1.5 h-[2px] bg-lime"
+                    />
+                  ) : (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                      aria-hidden="true"
+                      className="absolute inset-x-3.5 bottom-1.5 h-[2px] bg-lime shadow-[0_0_8px_rgba(184,242,110,0.65)]"
+                    />
+                  ))}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          {siteConfig.githubUrl && (
+            <a
+              href={siteConfig.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="hidden h-10 w-10 items-center justify-center rounded-[3px] border border-border bg-[#081A33]/80 text-muted-hi transition-colors duration-150 hover:border-cyan hover:text-cyan sm:inline-flex"
+            >
+              <GitHubIcon className="h-4 w-4" />
+            </a>
+          )}
+
           <a
-            href="#home"
-            className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 pl-1 pr-2 text-parchment transition-[transform,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98]"
+            href="#summon"
+            className="hidden min-h-[40px] items-center rounded-[3px] border border-lime/65 bg-lime/12 px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-lime transition-colors duration-150 hover:bg-lime hover:text-ink lg:inline-flex"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-surface/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition-colors duration-150 group-hover:border-gold">
-              <KingdomCrestIcon className="h-4.5 w-4.5 text-gold transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105" />
-            </span>
-            <span className="whitespace-nowrap font-display text-xs font-semibold uppercase tracking-[0.14em] text-parchment transition-colors duration-150 group-hover:text-gold sm:text-[13px]">
-              {siteConfig.ownerName}
-            </span>
+            Contact
           </a>
 
-          {/* Center: Floating Gliding Pill Rail */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-between lg:gap-2"
-          >
-            <div className="mx-auto flex items-center gap-0.5 rounded-full border border-white/[0.07] bg-bg/65 p-1">
-              {RAIL_NAV_ITEMS.map((item) => {
-                const isActive = activeId === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={`relative inline-flex min-h-[38px] items-center justify-center whitespace-nowrap rounded-full px-3.5 font-sans text-xs font-medium tracking-[0.03em] transition-colors duration-150 active:scale-[0.97] xl:px-4 ${
-                      isActive ? 'text-parchment' : 'text-muted-hi hover:text-parchment'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId={reducedMotion ? undefined : 'nav-active-pill'}
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        aria-hidden="true"
-                        className="absolute inset-0 rounded-full border border-gold/40 bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_18px_rgba(196,106,53,0.16)]"
-                      />
-                    )}
-                    <span className="relative z-10 flex items-center gap-1.5">
-                      {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ember" />}
-                      {item.label}
-                    </span>
-                  </a>
-                );
-              })}
-            </div>
-
-            {/* Right: GitHub & Summon CTA Pill */}
-            <div className="flex shrink-0 items-center gap-2">
-              {siteConfig.githubUrl && (
-                <a
-                  href={siteConfig.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Visit Piyush Tripathi GitHub profile"
-                  className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-white/[0.1] bg-bg/70 text-parchment/85 transition-[transform,border-color,color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold/60 hover:bg-surface hover:text-gold active:scale-[0.96]"
-                >
-                  <GitHubIcon className="h-4 w-4" />
-                </a>
-              )}
-
-              {SUMMON_ITEM && (
-                <a
-                  href={SUMMON_ITEM.href}
-                  aria-current={summonActive ? 'location' : undefined}
-                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-4 font-display text-[11px] font-semibold uppercase tracking-[0.12em] transition-[transform,background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] ${
-                    summonActive
-                      ? 'border-gold bg-blood text-parchment shadow-[0_0_20px_rgba(125,37,43,0.5)]'
-                      : 'border-ember/65 bg-gradient-to-b from-[#962d34] to-[#742026] text-parchment shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] hover:border-gold hover:brightness-110'
-                  }`}
-                >
-                  <Flame className="h-3.5 w-3.5 text-ember" aria-hidden="true" />
-                  <span>{SUMMON_ITEM.label}</span>
-                </a>
-              )}
-            </div>
-          </nav>
-
-          {/* Mobile Menu Trigger */}
           <button
-            ref={toggleButtonRef}
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
-            aria-controls="mobile-kingdom-menu"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold/35 bg-surface/90 px-4 text-parchment shadow-sm transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold active:scale-[0.97] lg:hidden"
+            aria-controls="mobile-navigation-drawer"
+            className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-[3px] border border-border bg-[#081A33]/85 px-3 font-display text-xs font-medium uppercase tracking-[0.18em] text-parchment transition-colors hover:border-lime hover:text-lime lg:hidden"
           >
-            <span className="font-sans text-xs font-semibold uppercase tracking-[0.12em]">
-              Menu
-            </span>
-            <Menu className="h-4 w-4 text-gold" aria-hidden="true" />
+            <span>Menu</span>
+            <Menu className="h-4 w-4" aria-hidden="true" />
           </button>
-
-          {/* Scroll Reading Progress Hairline */}
-          {!reducedMotion && (
-            <motion.div
-              aria-hidden="true"
-              style={{ scaleX }}
-              className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] origin-left rounded-full bg-gradient-to-r from-ember via-gold to-ember"
-            />
-          )}
         </div>
-      </header>
+      </div>
 
-      {/* Full-Screen Obsidian Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            id="mobile-kingdom-menu"
+            id="mobile-navigation-drawer"
             ref={drawerRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Portfolio navigation"
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, transform: 'translateY(-10px)' }}
-            animate={{ opacity: 1, transform: 'translateY(0px)' }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-8px)' }}
-            transition={{
-              duration: reducedMotion ? 0.08 : 0.24,
-              ease: [0.32, 0.72, 0, 1],
-            }}
-            className="fixed inset-0 z-[80] flex h-[100dvh] w-full flex-col overflow-y-auto overscroll-contain bg-bg/98 px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] backdrop-blur-xl lg:hidden"
+            aria-label="Site navigation"
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: reducedMotion ? 0.05 : 0.22, ease: [0.32, 0.72, 0, 1] }}
+            className="fixed inset-0 z-[70] flex min-h-screen flex-col overflow-y-auto bg-[#050E1D]/98 px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] backdrop-blur-xl lg:hidden"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/45 bg-surface">
-                  <KingdomCrestIcon className="h-5 w-5 text-gold" />
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <div className="flex items-center gap-2.5">
+                <KingdomCrestIcon className="h-5 w-5 text-cyan" />
+                <span className="font-pixel text-xs uppercase tracking-[0.2em] text-lime">
+                  Navigation
                 </span>
-                <p className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-parchment">
-                  {siteConfig.ownerName}
-                </p>
               </div>
               <button
                 type="button"
-                onClick={closeMenu}
+                onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/[0.12] bg-surface text-gold transition-[transform,border-color] duration-150 hover:border-gold active:scale-[0.95]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-border bg-surface text-parchment transition-colors hover:border-lime hover:text-lime"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <nav aria-label="Mobile navigation" className="my-auto flex flex-col gap-2.5 py-5">
-              {siteConfig.navItems.map((item, idx) => {
+            <nav aria-label="Mobile navigation" className="mt-6 flex flex-1 flex-col gap-2">
+              {siteConfig.navItems.map((item) => {
                 const isActive = activeId === item.id;
                 return (
                   <a
                     key={item.id}
                     href={item.href}
-                    onClick={closeMenu}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={`flex min-h-[48px] items-center justify-between rounded-xl border px-5 py-3 font-sans text-sm font-medium tracking-[0.04em] transition-[transform,border-color,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] ${
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex min-h-[48px] items-center justify-between rounded-[3px] border px-4 py-3 font-display text-sm uppercase tracking-[0.18em] transition-colors ${
                       isActive
-                        ? 'border-gold/55 bg-surface text-gold shadow-[0_8px_24px_rgba(0,0,0,0.45)]'
-                        : 'border-white/[0.08] bg-bg-2/80 text-parchment hover:border-gold/45 hover:text-gold'
+                        ? 'border-lime/55 bg-lime/12 text-lime'
+                        : 'border-border/75 bg-surface/65 text-parchment hover:border-cyan/60 hover:text-cyan'
                     }`}
                   >
-                    <span className="flex items-center gap-3">
-                      <span className="font-sans text-xs font-semibold text-muted-hi tabular-nums">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span>{item.label}</span>
+                    <span>{item.label}</span>
+                    <span aria-hidden="true" className="font-mono text-xs text-muted">
+                      {isActive ? 'ACTIVE' : '->'}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className={`h-2 w-2 rounded-full ${isActive ? 'bg-ember' : 'border border-gold/45'}`}
-                    />
                   </a>
                 );
               })}
-            </nav>
 
-            <div className="border-t border-white/[0.08] pt-4 text-center">
-              <p className="font-lore text-base italic text-muted-hi">
-                {siteConfig.contact.footerOath ?? siteConfig.hero.tagline}
-              </p>
-            </div>
+              {siteConfig.resumePdfPath && (
+                <a
+                  href={siteConfig.resumePdfPath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="mt-4 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[3px] bg-lime px-4 py-3 font-display text-sm font-semibold uppercase tracking-[0.16em] text-ink"
+                >
+                  <FileDown className="h-4 w-4" aria-hidden="true" />
+                  Download Resume PDF
+                </a>
+              )}
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

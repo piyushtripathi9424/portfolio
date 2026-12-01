@@ -1,8 +1,8 @@
 import type { AcademicTrack } from '../types/portfolio';
 
 export const year1Data = {
-  label: 'First Year · Academics',
-  heading: 'YEAR 1 ACADEMIC LEDGER',
+  label: '02 · Academic Record',
+  heading: 'YEAR 1 ACADEMIC RECORD',
   intro:
     'B.Tech CSE (Data Science) at Rathinam Institute of Technology, Bangalore (2025 to Present): separate VTU and MirAI academic records on a 10-point scale.',
   tracks: [

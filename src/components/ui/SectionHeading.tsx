@@ -1,48 +1,52 @@
-type Companion = 'knight' | 'guard' | 'dragon' | 'none';
-
 interface SectionHeadingProps {
-  id: string;
   label: string;
-  title: string;
+  heading: string;
+  titleId: string;
   intro?: string;
   align?: 'left' | 'center';
-  companion?: Companion;
 }
 
 export function SectionHeading({
-  id,
   label,
-  title,
+  heading,
+  titleId,
   intro,
   align = 'left',
 }: SectionHeadingProps) {
-  const centered = align === 'center';
+  const isCentered = align === 'center';
 
   return (
-    <header className={centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
-      <div className={`inline-flex items-center gap-2 rounded-full border border-gold/25 bg-surface/80 px-3.5 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${centered ? 'mx-auto' : ''}`}>
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ember" />
-        <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+    <div className={isCentered ? 'mx-auto mb-12 max-w-2xl text-center' : 'mb-12 max-w-2xl'}>
+      <div
+        className={`inline-flex items-center gap-2 rounded-[3px] border border-cyan/30 bg-[#081C36]/90 px-3 py-1 ${
+          isCentered ? 'justify-center' : ''
+        }`}
+      >
+        <span aria-hidden="true" className="h-1.5 w-1.5 bg-lime" />
+        <p className="font-pixel text-[10px] font-medium uppercase tracking-[0.2em] text-cyan">
           {label}
-        </span>
+        </p>
       </div>
 
-      <h2 id={id} className="heading-h2 mt-4 text-parchment">
-        {title}
+      <h2
+        id={titleId}
+        className="mt-4 font-display text-2xl font-bold uppercase tracking-[0.04em] text-parchment sm:text-4xl sm:tracking-[0.06em]"
+      >
+        {heading}
       </h2>
 
       <div
         aria-hidden="true"
-        className={`mt-4 h-px w-28 bg-gradient-to-r from-ember/80 via-gold/60 to-transparent ${
-          centered ? 'mx-auto via-gold/60 from-transparent to-transparent' : ''
-        }`}
-      />
+        className={`mt-4 flex items-center gap-2 ${isCentered ? 'mx-auto justify-center' : ''}`}
+      >
+        <span className="h-[2px] w-14 bg-gradient-to-r from-lime to-cyan" />
+        <span className="h-1.5 w-1.5 rotate-45 border border-lime bg-[#08172E]" />
+        <span className="h-px w-24 bg-sky-200/18" />
+      </div>
 
       {intro && (
-        <p className="mt-4 font-sans text-sm leading-relaxed text-muted-hi sm:text-base">
-          {intro}
-        </p>
+        <p className="mt-4 text-sm leading-relaxed text-muted-hi sm:text-base">{intro}</p>
       )}
-    </header>
+    </div>
   );
 }

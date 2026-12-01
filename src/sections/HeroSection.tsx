@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, ChevronDown, Code2 } from 'lucide-react';
-import { BonfireGlow } from '../components/atmosphere/BonfireGlow';
-import { EmberCanvas } from '../components/atmosphere/EmberCanvas';
-import { FogLayer } from '../components/atmosphere/FogLayer';
-import { FlyingRaven } from '../components/creatures/MiniatureCreatures';
+import { ArrowDown, ArrowRight, FileDown } from 'lucide-react';
+import { AetherCanvas } from '../components/atmosphere/AetherCanvas';
+import { EngravedDivider } from '../components/ui/BrandIcons';
 import { RuneButton } from '../components/ui/RuneButton';
-import { covenantsData } from '../data/covenants';
 import githubSnapshot from '../data/github.json';
 import { projectsData } from '../data/projects';
 import { siteConfig } from '../data/site';
@@ -18,11 +15,8 @@ interface HeroSectionProps {
 
 export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const skyImgRef = useRef<HTMLImageElement>(null);
-  const castleImgRef = useRef<HTMLImageElement>(null);
-  const castleLayerRef = useRef<HTMLDivElement>(null);
-  const ruinsLayerRef = useRef<HTMLDivElement>(null);
-  const bonfireLayerRef = useRef<HTMLDivElement>(null);
+  const bgLayerRef = useRef<HTMLDivElement>(null);
+  const heroImgRef = useRef<HTMLImageElement>(null);
   const reducedMotion = useReducedMotion();
   const [enableParallax, setEnableParallax] = useState(false);
   const notifiedRef = useRef(false);
@@ -37,83 +31,90 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
   }, [reducedMotion]);
 
   useEffect(() => {
-    if (!enableParallax) {
-      if (castleLayerRef.current) castleLayerRef.current.style.transform = '';
-      if (ruinsLayerRef.current) ruinsLayerRef.current.style.transform = '';
-      if (bonfireLayerRef.current) bonfireLayerRef.current.style.transform = '';
+    if (!enableParallax || !bgLayerRef.current) {
+      if (bgLayerRef.current) bgLayerRef.current.style.transform = '';
       return;
     }
 
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
     let rafId = 0;
-    const applyParallax = () => {
-      rafId = 0;
-      const section = sectionRef.current;
-      if (!section) return;
-      const height = section.offsetHeight || window.innerHeight;
-      const progress = Math.max(0, Math.min(1, window.scrollY / height));
-      if (castleLayerRef.current) {
-        castleLayerRef.current.style.transform = `translate3d(0, ${(progress * 14).toFixed(2)}%, 0)`;
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.06;
+      currentY += (targetY - currentY) * 0.06;
+      if (bgLayerRef.current) {
+        bgLayerRef.current.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(1.035)`;
       }
-      if (ruinsLayerRef.current) {
-        ruinsLayerRef.current.style.transform = `translate3d(0, ${(progress * 22).toFixed(2)}%, 0)`;
-      }
-      if (bonfireLayerRef.current) {
-        bonfireLayerRef.current.style.transform = `translate3d(0, ${(progress * 8).toFixed(2)}%, 0)`;
+      if (Math.abs(targetX - currentX) > 0.04 || Math.abs(targetY - currentY) > 0.04) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
       }
     };
 
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(applyParallax);
+    const onPointerMove = (e: PointerEvent) => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      targetX = -nx * 14;
+      targetY = -ny * 10;
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
     };
 
-    applyParallax();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pointermove', onPointerMove);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [enableParallax]);
 
   useEffect(() => {
-    if (skyImgRef.current?.complete && castleImgRef.current?.complete && !notifiedRef.current) {
+    if (heroImgRef.current?.complete && !notifiedRef.current) {
       notifiedRef.current = true;
       onHeroAssetReady();
     }
   }, [onHeroAssetReady]);
 
   const checkReady = () => {
-    if (notifiedRef.current) return;
-    const skyDone = skyImgRef.current?.complete ?? true;
-    const castleDone = castleImgRef.current?.complete ?? true;
-    if (skyDone && castleDone) {
+    if (!notifiedRef.current && (heroImgRef.current?.complete ?? true)) {
       notifiedRef.current = true;
       onHeroAssetReady();
     }
   };
+
+  const mergedCount = githubSnapshot.mergedCount ?? 20;
+  const projectCount = String(projectsData.items.length).padStart(2, '0');
 
   return (
     <section
       ref={sectionRef}
       id="home"
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-bg"
+      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#061830]"
     >
-      {/* Layer 1: Dying Sky */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+      {/* Layer 0: Full-bleed Voxel Sky Sanctuary Panorama */}
+      <div
+        ref={bgLayerRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 transition-transform duration-300 ease-out will-change-transform"
+        style={{ transform: 'scale(1.02)' }}
+      >
         <picture className="block h-full w-full">
           <source
             type="image/avif"
-            srcSet="/images/hero/sky-480.avif 480w, /images/hero/sky-760.avif 760w, /images/hero/sky-1440.avif 1440w"
+            srcSet="/images/hero/aether-panorama-480.avif 480w, /images/hero/aether-panorama-760.avif 760w, /images/hero/aether-panorama-1440.avif 1440w"
             sizes="100vw"
           />
           <source
             type="image/webp"
-            srcSet="/images/hero/sky-480.webp 480w, /images/hero/sky-760.webp 760w, /images/hero/sky-1440.webp 1440w"
+            srcSet="/images/hero/aether-panorama-480.webp 480w, /images/hero/aether-panorama-760.webp 760w, /images/hero/aether-panorama-1440.webp 1440w"
             sizes="100vw"
           />
           <img
-            ref={skyImgRef}
-            src="/images/hero/sky.jpg"
+            ref={heroImgRef}
+            src="/images/hero/aether-panorama.jpg"
             alt=""
             width={1440}
             height={810}
@@ -121,262 +122,115 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
             decoding="sync"
             onLoad={checkReady}
             onError={checkReady}
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-[28%_center] sm:object-[32%_center] lg:object-center"
           />
         </picture>
       </div>
 
-      {/* Layer 2: Distant Ruined Castle Citadel */}
-      <div
-        ref={castleLayerRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 flex items-end justify-end will-change-transform"
-      >
-        <picture className="block h-[76%] w-full sm:h-[88%] md:h-full">
-          <source
-            type="image/webp"
-            srcSet="/images/hero/castle-480.webp 480w, /images/hero/castle-760.webp 760w, /images/hero/castle-1440.webp 1440w"
-            sizes="100vw"
-          />
-          <img
-            ref={castleImgRef}
-            src="/images/hero/castle.png"
-            alt=""
-            width={1440}
-            height={810}
-            fetchPriority="high"
-            decoding="sync"
-            onLoad={checkReady}
-            onError={checkReady}
-            className="h-full w-full object-cover object-[72%_20%] opacity-90 sm:object-[62%_35%] md:object-center"
-          />
-        </picture>
-      </div>
-
-      {/* Layer 3: Mid-Ground Ruined Arches & Contrast Scrim */}
-      <div
-        ref={ruinsLayerRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 will-change-transform"
-      >
-        <picture className="block h-full w-full">
-          <source
-            type="image/webp"
-            srcSet="/images/hero/ruins-480.webp 480w, /images/hero/ruins-760.webp 760w, /images/hero/ruins-1440.webp 1440w"
-            sizes="100vw"
-          />
-          <img
-            src="/images/hero/ruins.png"
-            alt=""
-            width={1440}
-            height={810}
-            fetchPriority="low"
-            decoding="async"
-            className="h-full w-full object-cover object-[50%_75%] opacity-95 md:object-bottom"
-          />
-        </picture>
-      </div>
-
+      {/* Layer 1: Optical contrast vignette balancing luminous sanctuary vs right text zone */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20"
+        className="pointer-events-none absolute inset-0 z-10"
         style={{
           background:
-            'linear-gradient(100deg, rgba(8,9,13,0.94) 0%, rgba(8,9,13,0.78) 42%, rgba(8,9,13,0.18) 74%, rgba(8,9,13,0.4) 100%), linear-gradient(180deg, rgba(8,9,13,0.72) 0%, transparent 24%, transparent 70%, rgba(8,9,13,0.92) 100%)',
+            'radial-gradient(ellipse 68% 80% at 74% 48%, rgba(5, 16, 34, 0.74) 0%, rgba(5, 16, 34, 0.36) 62%, transparent 100%), linear-gradient(180deg, rgba(5, 14, 29, 0.65) 0%, rgba(5, 14, 29, 0.14) 24%, rgba(5, 14, 29, 0.12) 72%, #050E1D 100%)',
         }}
       />
 
-      {/* Layer 4: Drifting CSS Fog */}
-      <FogLayer variant="hero" className="z-30" />
+      {/* Layer 2: Interactive Three.js 3D floating crystals & firefly field */}
+      <AetherCanvas variant="hero" className="z-20" />
 
-      {/* Layer 5: Foreground Bonfire Shrine & Pulsing Firelight */}
-      <div
-        ref={bonfireLayerRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[44%] will-change-transform sm:h-[60%] md:h-[78%]"
-      >
-        <BonfireGlow intensity="hero" />
-        <picture className="relative z-10 block h-full w-full">
-          <source
-            type="image/webp"
-            srcSet="/images/hero/bonfire-480.webp 480w, /images/hero/bonfire-760.webp 760w, /images/hero/bonfire-1440.webp 1440w"
-            sizes="100vw"
-          />
-          <img
-            src="/images/hero/bonfire.png"
-            alt=""
-            width={1440}
-            height={810}
-            fetchPriority="low"
-            decoding="async"
-            className="h-full w-full object-cover object-[78%_bottom] md:object-bottom"
-          />
-        </picture>
-      </div>
-
-      {/* Layer 6: Rising Embers & Horizon Vignette */}
-      <EmberCanvas intensity="hero" className="z-30" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-20 z-30 h-16 overflow-hidden opacity-70">
-        <FlyingRaven className="opacity-65" />
-        <FlyingRaven late className="top-5 opacity-45" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-32 bg-gradient-to-t from-bg via-bg/65 to-transparent"
-      />
-
-      {/* Foreground Content */}
-      <div className="relative z-40 mx-auto flex w-full max-w-6xl flex-1 items-center px-5 pb-8 pt-26 sm:px-8 sm:pt-28 lg:px-10">
-        <div className="w-full max-w-4xl">
+      {/* Main Content Grid — Mirrored panoramic editorial balance on right side on lg+ */}
+      <div className="relative z-30 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pb-10 pt-24 sm:px-6 lg:px-8 lg:pt-20">
+        <div className="w-full lg:ml-auto lg:w-[49%]">
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, transform: 'translateY(10px)' }}
-            animate={{ opacity: 1, transform: 'translateY(0px)' }}
-            transition={{ duration: reducedMotion ? 0 : 0.36, ease: [0.23, 1, 0.32, 1] }}
-            className="max-w-2xl"
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.23, 1, 0.32, 1] }}
+            className="mx-auto flex max-w-xl flex-col items-center rounded-[3px] border border-sky-200/15 bg-[#051226]/55 px-5 py-8 text-center backdrop-blur-[6px] sm:px-8 sm:py-10 lg:border-0 lg:bg-transparent lg:px-2 lg:py-0 lg:backdrop-blur-none"
           >
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-bg-2/80 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:gap-2.5 sm:px-4">
-              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-ember shadow-[0_0_8px_rgba(196,106,53,0.9)]" />
-              <span className="font-sans text-[11px] font-semibold uppercase leading-snug tracking-[0.14em] text-gold sm:text-xs">
+            <div className="inline-flex items-center gap-2 rounded-[2px] border border-cyan/35 bg-[#061830]/80 px-3 py-1">
+              <span aria-hidden="true" className="h-1.5 w-1.5 bg-lime" />
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan sm:text-[11px]">
                 {siteConfig.hero.roleLine}
-              </span>
-            </p>
+              </p>
+            </div>
 
             <h1
               id="hero-heading"
-              className="heading-h1 text-parchment drop-shadow-[0_10px_32px_rgba(0,0,0,0.95)]"
+              className="hero-title-extrude mt-5 font-pixel text-3xl leading-[1.06] tracking-[0.04em] sm:text-5xl xl:text-[3.6rem]"
             >
-              THE AGE OF FIRE{' '}
-              <span className="bg-gradient-to-r from-parchment via-[#efd39a] to-ember bg-clip-text text-transparent">
-                IS NOT OVER.
-              </span>
+              {siteConfig.hero.headline}
             </h1>
 
-            <p className="mt-5 font-display text-lg font-semibold uppercase tracking-[0.16em] text-gold sm:text-xl">
+            <p className="mt-4 font-display text-xs font-medium uppercase tracking-[0.24em] text-parchment/95 sm:text-sm">
               {siteConfig.hero.nameLine}
             </p>
 
-            <p className="lore-text mt-2.5 max-w-xl italic text-parchment/90">
+            <div className="my-4 w-full max-w-xs">
+              <EngravedDivider className="mx-auto w-full" />
+            </div>
+
+            <p className="max-w-md text-sm leading-relaxed text-muted-hi sm:text-base">
               {siteConfig.hero.tagline}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <RuneButton href="#about" variant="ember">
+            {/* Primary & Secondary sharp-edged rectangular CTAs inspired cleanly by reference */}
+            <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+              <RuneButton href="#projects" variant="primary" className="min-w-[196px]">
                 {siteConfig.hero.primaryCta}
               </RuneButton>
-              <RuneButton href="#projects" variant="gold">
-                {siteConfig.hero.secondaryCta}
-              </RuneButton>
+              {siteConfig.resumePdfPath && (
+                <RuneButton
+                  href={siteConfig.resumePdfPath}
+                  download="Piyush_Tripathi_Resume.pdf"
+                  variant="secondary"
+                  className="min-w-[196px]"
+                >
+                  <FileDown className="h-4 w-4 text-cyan" aria-hidden="true" />
+                  <span>{siteConfig.hero.secondaryCta}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </RuneButton>
+              )}
             </div>
-          </motion.div>
 
-          {/* 3-Card Bento Telemetry Strip */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, transform: 'translateY(12px)' }}
-            animate={{ opacity: 1, transform: 'translateY(0px)' }}
-            transition={{
-              duration: reducedMotion ? 0 : 0.36,
-              delay: reducedMotion ? 0 : 0.08,
-              ease: [0.23, 1, 0.32, 1],
-            }}
-            className="mt-9 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-3"
-          >
-            <a
-              href="#projects"
-              className="group flex min-h-[60px] items-center gap-3 rounded-2xl border border-white/[0.1] bg-bg-2/75 px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gold/50 hover:bg-surface/85 active:scale-[0.98]"
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-ember/50 bg-surface font-display text-xs font-bold text-ember tabular-nums"
-              >
-                {String(projectsData.items.length).padStart(2, '0')}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block whitespace-nowrap font-display text-xs font-semibold tracking-[0.04em] text-parchment group-hover:text-gold">
-                  Client Launches
-                </span>
-                <span className="block whitespace-nowrap font-sans text-xs text-muted-hi">
-                  Darpex · Vinayak · SSGU
-                </span>
-              </span>
-              <ArrowRight
-                className="h-4 w-4 shrink-0 text-ember transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
-
+            {/* Clean underlined telemetry summary link row */}
             <a
               href="#covenants"
-              className="group flex min-h-[60px] items-center gap-2.5 rounded-2xl border border-white/[0.1] bg-bg-2/75 px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gold/50 hover:bg-surface/85 active:scale-[0.98]"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 border-b border-sky-200/30 pb-0.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-hi transition-colors duration-150 hover:border-lime hover:text-lime"
             >
-              <span className="flex shrink-0 items-center -space-x-2" aria-hidden="true">
-                {covenantsData.factions.map((faction) => (
-                  <img
-                    key={faction.id}
-                    src={`${faction.emblemBasePath}-240.webp`}
-                    alt=""
-                    width={28}
-                    height={28}
-                    className="h-7 w-7 rounded-full border border-gold/65 bg-bg object-cover shadow-md transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105"
-                  />
-                ))}
+              <span className="tabular-nums">
+                {projectCount} Client Builds · {mergedCount} Merged PRs · 3 Orgs
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block whitespace-nowrap font-display text-xs font-semibold tracking-[0.04em] text-parchment group-hover:text-gold">
-                  {githubSnapshot.mergedCount} Merged PRs · 3 Orgs
-                </span>
-                <span className="block whitespace-nowrap font-sans text-xs text-muted-hi">
-                  Meshery · Layer5 · Blowhorn
-                </span>
-              </span>
-              <ArrowRight
-                className="h-4 w-4 shrink-0 text-ember transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
-
-            <a
-              href="#attributes"
-              className="group flex min-h-[60px] items-center gap-3 rounded-2xl border border-white/[0.1] bg-bg-2/75 px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gold/50 hover:bg-surface/85 active:scale-[0.98]"
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-surface text-gold"
-              >
-                <Code2 className="h-4 w-4" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block whitespace-nowrap font-display text-xs font-semibold tracking-[0.04em] text-parchment group-hover:text-gold">
-                  Full-Stack &amp; DSA
-                </span>
-                <span className="block whitespace-nowrap font-sans text-xs text-muted-hi">
-                  C++ · TS · React · Python
-                </span>
-              </span>
-              <ArrowRight
-                className="h-4 w-4 shrink-0 text-gold transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </motion.div>
         </div>
       </div>
 
-      {/* Scroll Cue */}
-      <div className="relative z-40 flex justify-center pb-5 sm:pb-7">
-        <a
-          href="#about"
-          className="group inline-flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-full border border-white/[0.1] bg-bg-2/65 px-5 py-1.5 text-center backdrop-blur-md transition-[transform,color,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold/45 hover:bg-surface/75 hover:text-gold active:scale-[0.97]"
-        >
-          <span className="font-display text-[11px] font-semibold uppercase tracking-[0.26em] text-gold drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] group-hover:text-parchment">
-            {siteConfig.hero.scrollCue}
-          </span>
-          <ChevronDown
-            aria-hidden="true"
-            className={`h-4 w-4 text-ember transition-transform ${
-              reducedMotion ? '' : 'group-hover:translate-y-0.5'
-            }`}
-          />
-        </a>
+      {/* Bottom Waterline Scroll Indicator */}
+      <div className="relative z-30 border-t border-sky-200/12 bg-[#050E1D]/78 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+          <div className="hidden items-center gap-6 font-mono text-[11px] uppercase tracking-[0.16em] text-muted sm:flex">
+            <span>VTU 8.61 / 10</span>
+            <span aria-hidden="true" className="text-border">
+              |
+            </span>
+            <span>MirAI 9.01 / 10</span>
+            <span aria-hidden="true" className="text-border">
+              |
+            </span>
+            <span>Meshery (CNCF) · Layer5 · Blowhorn AI</span>
+          </div>
+
+          <a
+            href="#about"
+            className="mx-auto inline-flex min-h-[40px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan transition-colors hover:text-lime sm:mx-0"
+          >
+            <span>Enter Dossier</span>
+            <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

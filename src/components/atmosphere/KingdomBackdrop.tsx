@@ -1,42 +1,41 @@
-import { FlyingRaven } from '../creatures/MiniatureCreatures';
-
 interface KingdomBackdropProps {
-  ravens?: boolean;
+  variant?: 'citadel' | 'sanctum' | 'runes';
 }
 
-/** Ambient architectural glow & fine dot grid depth behind content sections. Decorative only. */
-export function KingdomBackdrop({ ravens = false }: KingdomBackdropProps) {
+export function KingdomBackdrop({ variant = 'citadel' }: KingdomBackdropProps) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      {/* Subtle twilight horizon scanline coordinate grid */}
       <div
-        className="absolute inset-0 opacity-[0.22]"
+        className="horizon-grid absolute inset-0 opacity-35"
         style={{
-          backgroundImage:
-            'radial-gradient(rgba(198, 161, 91, 0.22) 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-          maskImage:
-            'radial-gradient(ellipse 80% 60% at 50% 25%, rgba(0,0,0,0.9), transparent 85%)',
+          maskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, #000 0%, transparent 100%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 80% 60% at 50% 25%, rgba(0,0,0,0.9), transparent 85%)',
+            'radial-gradient(ellipse 75% 65% at 50% 45%, #000 0%, transparent 100%)',
+        }}
+      />
+
+      {/* Luminous cerulean and lime atmospheric blooms */}
+      <div
+        className="absolute -top-32 left-1/4 h-[380px] w-[620px] -translate-x-1/2 rounded-full blur-[120px]"
+        style={{
+          background:
+            variant === 'sanctum'
+              ? 'radial-gradient(circle, rgba(86,204,242,0.14) 0%, transparent 70%)'
+              : variant === 'runes'
+                ? 'radial-gradient(circle, rgba(184,242,110,0.09) 0%, transparent 70%)'
+                : 'radial-gradient(circle, rgba(29,110,196,0.18) 0%, transparent 70%)',
         }}
       />
       <div
-        className="absolute -left-24 top-8 h-80 w-80 rounded-full opacity-75 blur-2xl"
+        className="absolute bottom-0 right-1/4 h-[300px] w-[480px] rounded-full blur-[110px]"
         style={{
-          background: 'radial-gradient(circle, rgba(198, 161, 91, 0.08), transparent 70%)',
+          background: 'radial-gradient(circle, rgba(184,242,110,0.06) 0%, transparent 72%)',
         }}
       />
-      <div
-        className="absolute -right-24 bottom-8 h-96 w-96 rounded-full opacity-75 blur-2xl"
-        style={{
-          background: 'radial-gradient(circle, rgba(196, 106, 53, 0.075), transparent 70%)',
-        }}
-      />
-      {ravens && (
-        <div className="absolute inset-x-0 top-3 h-10 overflow-hidden opacity-60">
-          <FlyingRaven className="opacity-55" />
-        </div>
-      )}
     </div>
   );
 }
