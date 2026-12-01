@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
+import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { RelicProject } from '../../types/portfolio';
 import { GitHubIcon } from './BrandIcons';
 import { RuneButton } from './RuneButton';
@@ -126,24 +126,31 @@ export function RelicCard({ project, featured = false }: RelicCardProps) {
               aria-expanded={inspected}
               aria-controls={`artifact-lore-${project.id}`}
               onClick={() => setInspected((prev) => !prev)}
-              className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between font-display text-xs font-semibold uppercase tracking-[0.14em] text-gold transition-colors hover:text-ember"
+              className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between font-display text-xs font-semibold uppercase tracking-[0.14em] text-gold transition-[transform,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-ember active:scale-[0.98]"
             >
               <span>{inspected ? 'Hide Architecture Notes' : 'Architecture Notes'}</span>
-              {inspected ? (
-                <ChevronUp className="h-4 w-4 text-ember" aria-hidden="true" />
-              ) : (
-                <ChevronDown className="h-4 w-4 text-gold" aria-hidden="true" />
-              )}
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                  inspected ? 'rotate-180 text-ember' : 'rotate-0 text-gold'
+                }`}
+                aria-hidden="true"
+              />
             </button>
 
-            {inspected && (
-              <div
-                id={`artifact-lore-${project.id}`}
-                className="mt-2 border-l-2 border-gold/45 bg-bg/85 py-2.5 pl-4 pr-3 font-lore text-base leading-relaxed text-muted-hi sm:text-lg"
-              >
-                {project.artifactNotes}
+            <div
+              id={`artifact-lore-${project.id}`}
+              aria-hidden={!inspected}
+              inert={!inspected}
+              className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+                inspected ? 'mt-2 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="border-l-2 border-gold/45 bg-bg/85 py-2.5 pl-4 pr-3 font-lore text-base leading-relaxed text-muted-hi sm:text-lg">
+                  {project.artifactNotes}
+                </div>
               </div>
-            )}
+            </div>
           </div>
 
           {(project.liveUrl || project.repoUrl) && (

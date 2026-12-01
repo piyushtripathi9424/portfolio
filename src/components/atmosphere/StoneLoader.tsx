@@ -18,7 +18,7 @@ export function StoneLoader({ ready, onDismiss }: StoneLoaderProps) {
   useEffect(() => {
     const capTimer = window.setTimeout(() => {
       setTimedOutOrSkipped(true);
-    }, reducedMotion ? 200 : 2500);
+    }, reducedMotion ? 160 : 1100);
 
     return () => window.clearTimeout(capTimer);
   }, [reducedMotion]);

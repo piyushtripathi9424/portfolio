@@ -35,7 +35,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 const baseClasses =
-  'group relative inline-flex min-h-[44px] items-center justify-center border font-display font-semibold uppercase transition-all duration-300 cursor-pointer select-none';
+  'group relative inline-flex min-h-[44px] items-center justify-center border font-display font-semibold uppercase transition-[transform,border-color,background-color,box-shadow,color,filter] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 cursor-pointer select-none';
 
 function CornerAccents() {
   return (

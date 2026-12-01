@@ -214,14 +214,14 @@ export function AboutSection() {
               {profileLinks.map((profile) => {
                 const Icon = profile.icon;
                 return (
-                  <a
-                    key={profile.label}
-                    href={profile.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    title={`${profile.label}: ${profile.handle}`}
-                    className="group inline-flex min-h-[44px] items-center justify-between gap-2.5 border border-border bg-bg/90 px-3 py-2 transition-all hover:border-gold/70 hover:bg-surface sm:flex-auto"
-                  >
+                    <a
+                      key={profile.label}
+                      href={profile.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={`${profile.label}: ${profile.handle}`}
+                      className="group inline-flex min-h-[44px] items-center justify-between gap-2.5 border border-border bg-bg/90 px-3 py-2 transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold/70 hover:bg-surface active:scale-[0.98] sm:flex-auto"
+                    >
                     <span className="flex items-center gap-2 whitespace-nowrap">
                       <Icon className="h-4 w-4 shrink-0 text-gold transition-colors group-hover:text-ember" />
                       <span className="font-display text-[11px] font-semibold uppercase tracking-[0.06em] text-parchment group-hover:text-gold">

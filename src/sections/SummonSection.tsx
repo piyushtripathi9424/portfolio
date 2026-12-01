@@ -130,7 +130,7 @@ export function SummonSection() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-live="polite"
-                    className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 border border-gold/45 bg-surface px-3.5 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:border-gold hover:bg-charcoal hover:text-parchment"
+                    className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 border border-gold/45 bg-surface px-3.5 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-gold transition-[transform,border-color,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold hover:bg-charcoal hover:text-parchment active:scale-[0.97]"
                   >
                     {copied ? (
                       <>
@@ -148,8 +148,13 @@ export function SummonSection() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3.5 border-t border-border/80 pt-5">
-              <RuneButton href={`mailto:${siteConfig.email}`} variant="ember" className="w-full sm:w-auto">
+            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-border/80 pt-5 sm:grid-cols-3">
+              <RuneButton
+                href={`mailto:${siteConfig.email}`}
+                variant="ember"
+                size="compact"
+                className="w-full"
+              >
                 <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{siteConfig.contact.primaryCta}</span>
               </RuneButton>
@@ -160,19 +165,21 @@ export function SummonSection() {
                   target="_blank"
                   rel="noreferrer"
                   variant="gold"
-                  className="w-full sm:w-auto"
+                  size="compact"
+                  className="w-full"
                 >
                   <LinkedInIcon className="h-4 w-4 shrink-0" />
-                  <span>Connect on LinkedIn</span>
+                  <span>LinkedIn</span>
                 </RuneButton>
               )}
 
               {siteConfig.resumePdfPath && (
                 <RuneButton
                   href={siteConfig.resumePdfPath}
-                  download
+                  download="Piyush_Tripathi_Resume.pdf"
                   variant="subtle"
-                  className="w-full sm:w-auto"
+                  size="compact"
+                  className="w-full"
                 >
                   <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Resume PDF</span>
@@ -202,7 +209,7 @@ export function SummonSection() {
                       href={channel.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="group flex min-h-[54px] items-center justify-between gap-3 border border-border/85 bg-bg/85 px-4 py-2.5 transition-all hover:border-gold/70 hover:bg-surface"
+                      className="group flex min-h-[54px] items-center justify-between gap-3 border border-border/85 bg-bg/85 px-4 py-2.5 transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold/70 hover:bg-surface active:scale-[0.98]"
                     >
                       <span className="flex min-w-0 items-center gap-3">
                         <span

@@ -47,7 +47,7 @@ export function Section({
       <div
         ref={ref}
         data-visible={visible}
-        className="tfk-reveal relative z-10 mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20"
+        className="tfk-reveal relative z-10 mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pb-16 sm:pt-20 lg:px-10 lg:pb-20 lg:pt-24"
       >
         {children}
       </div>

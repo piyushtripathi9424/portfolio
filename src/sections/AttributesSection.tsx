@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { AttributeSigil, CodeforcesIcon, LeetCodeIcon } from '../components/ui/BrandIcons';
 import { OrnateFrame } from '../components/ui/OrnateFrame';
@@ -6,10 +7,12 @@ import { Section } from '../components/ui/Section';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { attributesData } from '../data/attributes';
 import { siteConfig } from '../data/site';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import type { AttributeId } from '../types/portfolio';
 
 export function AttributesSection() {
   const [selectedId, setSelectedId] = useState<AttributeId>('dexterity');
+  const reducedMotion = useReducedMotion();
 
   const selected =
     attributesData.items.find((item) => item.id === selectedId) ?? attributesData.items[0]!;
@@ -41,7 +44,7 @@ export function AttributesSection() {
                 aria-pressed={isActive}
                 onClick={() => setSelectedId(attr.id)}
                 onFocus={() => setSelectedId(attr.id)}
-                className={`group relative flex min-h-[60px] w-full cursor-pointer items-center gap-3.5 border px-4 py-2.5 text-left transition-all duration-200 ${
+                className={`group relative flex min-h-[60px] w-full cursor-pointer items-center gap-3.5 border px-4 py-2.5 text-left transition-[transform,border-color,background-color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] motion-reduce:active:scale-100 ${
                   isActive
                     ? 'border-gold bg-surface shadow-[0_8px_28px_rgba(196,106,53,0.14)]'
                     : 'border-border/80 bg-bg/85 hover:border-gold/55 hover:bg-surface/70'
@@ -92,7 +95,12 @@ export function AttributesSection() {
             className="h-full"
             innerClassName="flex h-full flex-col justify-between p-5 sm:p-7"
           >
-            <div>
+            <motion.div
+              key={selected.id}
+              initial={reducedMotion ? false : { opacity: 0, transform: 'translateY(4px)' }}
+              animate={{ opacity: 1, transform: 'translateY(0px)' }}
+              transition={{ duration: reducedMotion ? 0 : 0.18, ease: [0.23, 1, 0.32, 1] }}
+            >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                 <div className="flex min-w-0 items-center gap-3">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-ember/60 bg-bg">
@@ -149,7 +157,7 @@ export function AttributesSection() {
               </p>
               <p className="mt-1 font-sans text-sm text-gold/90">{selected.plainSummary}</p>
               <p className="lore-text mt-2.5 text-parchment/90">{selected.description}</p>
-            </div>
+            </motion.div>
 
             {/* Integrated Interactive Technology Inventory */}
             <div className="mt-6 border-t border-border pt-5">
@@ -181,7 +189,7 @@ export function AttributesSection() {
                             : undefined
                         }
                         aria-pressed={attuned}
-                        className={`inline-flex min-h-[44px] cursor-pointer items-center border px-3.5 py-2 font-sans text-sm transition-colors duration-200 ${
+                        className={`inline-flex min-h-[44px] cursor-pointer items-center border px-3 py-1.5 font-sans text-xs transition-[transform,border-color,background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] motion-reduce:active:scale-100 sm:text-sm ${
                           attuned
                             ? 'border-ember bg-ember/20 font-semibold text-parchment shadow-[0_0_14px_rgba(196,106,53,0.22)]'
                             : 'border-border bg-bg text-muted-hi hover:border-gold/60 hover:text-parchment'

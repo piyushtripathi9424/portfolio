@@ -137,7 +137,7 @@ export function CovenantsSection() {
                       .getElementById('white-book-ledger')
                       ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                   }}
-                  className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center whitespace-nowrap border border-border bg-bg px-3 py-2 font-sans text-xs font-semibold uppercase tracking-[0.1em] text-gold tabular-nums transition-colors hover:border-gold hover:bg-bg-2"
+                  className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center whitespace-nowrap border border-border bg-bg px-3 py-2 font-sans text-xs font-semibold uppercase tracking-[0.1em] text-gold tabular-nums transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold hover:bg-bg-2 active:scale-[0.97]"
                 >
                   {factionPrCount > 0
                     ? `${factionPrCount} ${factionPrCount === 1 ? 'PR' : 'PRs'}`
@@ -269,7 +269,7 @@ export function CovenantsSection() {
                             type="button"
                             aria-pressed={active}
                             onClick={() => setRepoFilter(tab.id)}
-                            className={`inline-flex min-h-[44px] cursor-pointer items-center border px-3.5 py-2 font-sans text-xs font-semibold uppercase tracking-[0.12em] tabular-nums transition-colors ${
+                            className={`inline-flex min-h-[44px] cursor-pointer items-center border px-3.5 py-2 font-sans text-xs font-semibold uppercase tracking-[0.12em] tabular-nums transition-[transform,border-color,background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] ${
                               active
                                 ? 'border-gold bg-bg text-gold shadow-[0_0_16px_rgba(182,154,99,0.16)]'
                                 : 'border-border bg-bg-2 text-muted-hi hover:border-gold/60 hover:text-parchment'
@@ -324,7 +324,7 @@ export function CovenantsSection() {
                       <button
                         type="button"
                         onClick={() => setExpandedLedger((prev) => !prev)}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center border border-gold/40 bg-bg-2 px-4 py-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-gold transition-colors hover:border-gold hover:bg-surface"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center border border-gold/40 bg-bg-2 px-4 py-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-gold transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold hover:bg-surface active:scale-[0.97]"
                       >
                         {expandedLedger
                           ? 'Collapse Ledger Scroll View'

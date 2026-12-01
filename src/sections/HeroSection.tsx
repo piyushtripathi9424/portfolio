@@ -274,10 +274,10 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
           </div>
 
           {/* Client Deliveries + Faction Seals + Core Stack Telemetry Strip */}
-          <div className="mt-8 inline-flex flex-wrap items-center gap-x-4 gap-y-3 rounded-sm border border-gold/25 bg-bg/75 px-4 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.65)] backdrop-blur-sm lg:flex-nowrap">
+          <div className="mt-8 inline-flex flex-col divide-y divide-gold/15 rounded-sm border border-gold/25 bg-bg/78 p-2 shadow-[0_12px_32px_rgba(0,0,0,0.65)] backdrop-blur-sm sm:flex-row sm:flex-wrap sm:items-center sm:divide-y-0 sm:gap-x-3 sm:gap-y-2 sm:px-3.5 sm:py-2 lg:flex-nowrap">
             <a
               href="#projects"
-              className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 transition-colors"
+              className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-xs px-2.5 py-2 transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-surface/65 active:scale-[0.98] sm:py-1.5"
             >
               <span
                 aria-hidden="true"
@@ -294,7 +294,7 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
                 </span>
               </span>
               <ArrowRight
-                className="h-4 w-4 text-ember transition-transform group-hover:translate-x-0.5"
+                className="ml-auto h-4 w-4 text-ember transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 sm:ml-0"
                 aria-hidden="true"
               />
             </a>
@@ -303,7 +303,7 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
 
             <a
               href="#covenants"
-              className="group inline-flex min-h-[44px] shrink-0 items-center gap-3 transition-colors"
+              className="group inline-flex min-h-[44px] shrink-0 items-center gap-3 rounded-xs px-2.5 py-2 transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-surface/65 active:scale-[0.98] sm:py-1.5"
             >
               <span className="flex shrink-0 items-center -space-x-2" aria-hidden="true">
                 {covenantsData.factions.map((faction) => (
@@ -313,7 +313,7 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
                     alt=""
                     width={36}
                     height={36}
-                    className="h-9 w-9 rounded-full border border-gold/65 bg-bg object-cover shadow-md transition-transform group-hover:scale-105"
+                    className="h-9 w-9 rounded-full border border-gold/65 bg-bg object-cover shadow-md transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105"
                   />
                 ))}
               </span>
@@ -326,7 +326,7 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
                 </span>
               </span>
               <ArrowRight
-                className="h-4 w-4 text-ember transition-transform group-hover:translate-x-0.5"
+                className="ml-auto h-4 w-4 text-ember transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 sm:ml-0"
                 aria-hidden="true"
               />
             </a>
@@ -335,7 +335,7 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
 
             <a
               href="#attributes"
-              className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 transition-colors"
+              className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-xs px-2.5 py-2 transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-surface/65 active:scale-[0.98] sm:py-1.5"
             >
               <div>
                 <span className="block whitespace-nowrap font-display text-xs font-semibold tracking-[0.06em] text-parchment group-hover:text-gold sm:text-sm">
@@ -346,7 +346,7 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
                 </span>
               </div>
               <ArrowRight
-                className="h-4 w-4 text-gold transition-transform group-hover:translate-x-0.5"
+                className="ml-auto h-4 w-4 text-gold transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 sm:ml-0"
                 aria-hidden="true"
               />
             </a>
@@ -358,7 +358,7 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
       <div className="relative z-40 flex justify-center pb-5 sm:pb-7">
         <a
           href="#about"
-          className="group inline-flex min-h-[44px] flex-col items-center justify-center gap-1.5 bg-bg/65 px-5 py-1.5 text-center backdrop-blur-[2px] transition-colors hover:text-gold sm:bg-transparent sm:backdrop-blur-none"
+          className="group inline-flex min-h-[44px] flex-col items-center justify-center gap-1.5 rounded-sm border border-gold/20 bg-bg/55 px-5 py-1.5 text-center backdrop-blur-xs transition-[transform,color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-gold active:scale-[0.97] sm:border-transparent sm:bg-transparent sm:backdrop-blur-none"
         >
           <span className="font-display text-[11px] font-semibold uppercase tracking-[0.26em] text-gold drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] group-hover:text-parchment">
             {siteConfig.hero.scrollCue}

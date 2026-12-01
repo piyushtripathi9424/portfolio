@@ -70,13 +70,13 @@ export function Footer() {
           )}
           <a
             href={`mailto:${siteConfig.email}`}
-            className="inline-flex min-h-[44px] items-center px-2.5 text-muted-hi transition-colors hover:text-gold"
+            className="inline-flex min-h-[44px] items-center break-all px-2.5 text-muted-hi transition-colors duration-150 hover:text-gold"
           >
             {siteConfig.email}
           </a>
           <a
             href="#home"
-            className="inline-flex min-h-[44px] items-center gap-1.5 border border-gold/30 bg-bg-2 px-3.5 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-gold transition-colors hover:border-gold hover:bg-surface"
+            className="inline-flex min-h-[44px] items-center gap-1.5 border border-gold/30 bg-bg-2 px-3.5 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-gold transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold hover:bg-surface active:scale-[0.97] motion-reduce:active:scale-100 select-none"
           >
             <span>Return to Crest</span>
             <ArrowUp className="h-3.5 w-3.5 text-ember" aria-hidden="true" />
