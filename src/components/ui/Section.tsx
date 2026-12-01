@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { KingdomBackdrop } from '../atmosphere/KingdomBackdrop';
 import { useReveal } from '../../hooks/useReveal';
 import type { SectionId } from '../../types/portfolio';
-import { EngravedDivider } from './BrandIcons';
 
 interface SectionProps {
   id: SectionId;
@@ -36,18 +35,13 @@ export function Section({
       {showTopDivider && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 flex flex-col items-center"
-        >
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
-          <div className="mt-2">
-            <EngravedDivider className="w-56 sm:w-72" />
-          </div>
-        </div>
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"
+        />
       )}
       <div
         ref={ref}
         data-visible={visible}
-        className="tfk-reveal relative z-10 mx-auto max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pb-16 sm:pt-20 lg:px-10 lg:pb-20 lg:pt-24"
+        className="tfk-reveal relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-24 lg:px-10 lg:pb-24 lg:pt-28"
       >
         {children}
       </div>

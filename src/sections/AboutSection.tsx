@@ -43,8 +43,16 @@ export function AboutSection() {
         {/* Cathedral Arch Portrait Alcove */}
         <div className="lg:col-span-5">
           <div className="relative mx-auto w-full max-w-[340px] lg:mx-0 lg:max-w-[370px]">
-          <div className="relative overflow-hidden rounded-t-[170px] border border-gold/45 bg-bg p-2 shadow-[0_24px_60px_rgba(0,0,0,0.78)]">
-            <div className="overflow-hidden rounded-t-[162px] border border-gold/25 bg-bg-2">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-4 rounded-t-[200px] rounded-b-3xl opacity-75 blur-2xl"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 35%, rgba(198,161,91,0.16), rgba(196,106,53,0.08) 48%, transparent 75%)',
+            }}
+          />
+          <div className="relative overflow-hidden rounded-t-[170px] rounded-b-2xl border border-gold/40 bg-bg/95 p-2 shadow-[0_28px_70px_rgba(0,0,0,0.8)]">
+            <div className="overflow-hidden rounded-t-[162px] rounded-b-xl border border-white/[0.08] bg-bg-2">
               <div className="relative aspect-[5/6] w-full overflow-hidden bg-gradient-to-b from-surface via-bg-2 to-bg">
                 {portraitImagePath ? (
                   <>
@@ -171,8 +179,8 @@ export function AboutSection() {
             ))}
           </div>
 
-          {/* Unified Obsidian Ledger */}
-          <dl className="mt-5 grid grid-cols-1 border border-gold/25 bg-surface/65 sm:grid-cols-2">
+          {/* Unified Obsidian Bento Ledger */}
+          <dl className="mt-5 grid grid-cols-1 overflow-hidden rounded-2xl border border-white/[0.1] bg-surface/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:grid-cols-2">
             {siteConfig.about.profileFields.map((field, idx, arr) => {
               const smLastRowStart = arr.length % 2 === 0 ? arr.length - 2 : arr.length - 1;
               const isSmLastRow = idx >= smLastRowStart;
@@ -181,13 +189,13 @@ export function AboutSection() {
               return (
                 <div
                   key={field.label}
-                  className={`px-4 py-2.5 ${
+                  className={`px-4 py-3 ${
                     isLastItem
                       ? 'border-b-0'
                       : isSmLastRow
-                        ? 'border-b border-border/80 sm:border-b-0'
-                        : 'border-b border-border/80'
-                  } ${idx % 2 === 0 ? 'sm:border-r sm:border-border/80' : ''}`}
+                        ? 'border-b border-white/[0.07] sm:border-b-0'
+                        : 'border-b border-white/[0.07]'
+                  } ${idx % 2 === 0 ? 'sm:border-r sm:border-white/[0.07]' : ''}`}
                 >
                   <dt className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-gold/90">
                     {field.label}
@@ -220,7 +228,7 @@ export function AboutSection() {
                       target="_blank"
                       rel="noreferrer"
                       title={`${profile.label}: ${profile.handle}`}
-                      className="group inline-flex min-h-[44px] items-center justify-between gap-2.5 border border-border bg-bg/90 px-3 py-2 transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold/70 hover:bg-surface active:scale-[0.98] sm:flex-auto"
+                      className="group inline-flex min-h-[44px] items-center justify-between gap-2.5 rounded-xl border border-white/[0.1] bg-bg/90 px-3.5 py-2 transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold/65 hover:bg-surface active:scale-[0.98] sm:flex-auto"
                     >
                     <span className="flex items-center gap-2 whitespace-nowrap">
                       <Icon className="h-4 w-4 shrink-0 text-gold transition-colors group-hover:text-ember" />

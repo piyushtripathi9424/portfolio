@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { ExternalLink, GitMerge, GitPullRequest, Globe } from 'lucide-react';
 import { OrnateFrame } from '../components/ui/OrnateFrame';
 import { RuneButton } from '../components/ui/RuneButton';
@@ -7,6 +8,7 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { covenantsData } from '../data/covenants';
 import { siteConfig } from '../data/site';
 import { useGitHubStats } from '../hooks/useGitHubStats';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 type RepoFilter = 'all' | 'meshery' | 'layer5' | 'blowhorn';
 
@@ -15,6 +17,7 @@ export function CovenantsSection() {
   const [inView, setInView] = useState(false);
   const [repoFilter, setRepoFilter] = useState<RepoFilter>('all');
   const [expandedLedger, setExpandedLedger] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const el = sentinelRef.current;
@@ -49,7 +52,7 @@ export function CovenantsSection() {
       />
 
       {/* 3 Organization Spotlight Cards: Meshery, Layer5 & Blowhorn */}
-      <div className="mt-8 grid gap-5 md:grid-cols-3">
+      <div className="mt-9 grid gap-5 md:grid-cols-3">
         {covenantsData.factions.map((faction) => {
           const factionPrCount = data.recentMergedPRs.filter((pr) =>
             pr.repo.toLowerCase().includes(faction.id),
@@ -58,14 +61,14 @@ export function CovenantsSection() {
           return (
             <article
               key={faction.id}
-              className="relic-tilt stone-card group flex h-full flex-col border border-gold/30 p-5 hover:border-gold/70 sm:p-6"
+              className="relic-tilt stone-card group flex h-full flex-col rounded-2xl border border-white/[0.1] p-5 hover:border-gold/55 sm:p-6"
             >
               {faction.bannerTag && (
-                <div className="mb-4 flex items-center justify-between border-b border-border/70 pb-2.5">
-                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ember">
+                <div className="mb-4 flex items-center justify-between border-b border-white/[0.08] pb-2.5">
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-ember">
                     {faction.bannerTag}
                   </span>
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-gold/65" />
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold/65" />
                 </div>
               )}
 
@@ -137,7 +140,7 @@ export function CovenantsSection() {
                       .getElementById('white-book-ledger')
                       ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                   }}
-                  className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center whitespace-nowrap border border-border bg-bg px-3 py-2 font-sans text-xs font-semibold uppercase tracking-[0.1em] text-gold tabular-nums transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold hover:bg-bg-2 active:scale-[0.97]"
+                  className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center whitespace-nowrap rounded-xl border border-white/[0.1] bg-bg/85 px-3.5 py-2 font-sans text-xs font-semibold uppercase tracking-[0.1em] text-gold tabular-nums transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold/60 hover:bg-surface active:scale-[0.97]"
                 >
                   {factionPrCount > 0
                     ? `${factionPrCount} ${factionPrCount === 1 ? 'PR' : 'PRs'}`
@@ -198,12 +201,12 @@ export function CovenantsSection() {
             )}
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div className="flex items-center gap-4 border border-border bg-bg p-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-ember/50 bg-surface text-ember">
+              <div className="flex items-center gap-4 rounded-xl border border-white/[0.08] bg-bg/75 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-ember/50 bg-surface text-ember">
                   <GitMerge className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-display text-2xl font-bold text-parchment sm:text-3xl">
+                  <p className="font-display text-2xl font-bold text-parchment tabular-nums sm:text-3xl">
                     {data.mergedCount}
                   </p>
                   <p className="font-sans text-sm text-muted-hi">
@@ -212,12 +215,12 @@ export function CovenantsSection() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 border border-border bg-bg p-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-gold/50 bg-surface text-gold">
+              <div className="flex items-center gap-4 rounded-xl border border-white/[0.08] bg-bg/75 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/50 bg-surface text-gold">
                   <GitPullRequest className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-display text-2xl font-bold text-parchment sm:text-3xl">
+                  <p className="font-display text-2xl font-bold text-parchment tabular-nums sm:text-3xl">
                     {data.reviewedCount}
                   </p>
                   <p className="font-sans text-sm text-muted-hi">Pull requests reviewed</p>
@@ -252,7 +255,7 @@ export function CovenantsSection() {
                     <div
                       role="group"
                       aria-label="Filter pull requests by organization"
-                      className="flex flex-wrap gap-2"
+                      className="flex flex-wrap gap-1.5 rounded-full border border-white/[0.08] bg-bg/70 p-1"
                     >
                       {(
                         [
@@ -269,13 +272,19 @@ export function CovenantsSection() {
                             type="button"
                             aria-pressed={active}
                             onClick={() => setRepoFilter(tab.id)}
-                            className={`inline-flex min-h-[44px] cursor-pointer items-center border px-3.5 py-2 font-sans text-xs font-semibold uppercase tracking-[0.12em] tabular-nums transition-[transform,border-color,background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] ${
-                              active
-                                ? 'border-gold bg-bg text-gold shadow-[0_0_16px_rgba(182,154,99,0.16)]'
-                                : 'border-border bg-bg-2 text-muted-hi hover:border-gold/60 hover:text-parchment'
+                            className={`relative inline-flex min-h-[38px] cursor-pointer items-center rounded-full px-3.5 py-1.5 font-sans text-xs font-semibold uppercase tracking-[0.08em] tabular-nums transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] ${
+                              active ? 'text-gold' : 'text-muted-hi hover:text-parchment'
                             }`}
                           >
-                            {tab.label}
+                            {active && (
+                              <motion.span
+                                layoutId={reducedMotion ? undefined : 'ledger-filter-pill'}
+                                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                                aria-hidden="true"
+                                className="absolute inset-0 rounded-full border border-gold/40 bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                              />
+                            )}
+                            <span className="relative z-10">{tab.label}</span>
                           </button>
                         );
                       })}
@@ -284,7 +293,7 @@ export function CovenantsSection() {
                   <ul
                     tabIndex={filteredPrs.length > 8 && !expandedLedger ? 0 : undefined}
                     aria-label="Merged pull requests list"
-                    className={`tfk-scrollbar mt-3 divide-y divide-border border border-border bg-bg ${
+                    className={`tfk-scrollbar mt-3.5 divide-y divide-white/[0.06] overflow-hidden rounded-xl border border-white/[0.08] bg-bg/80 ${
                       !expandedLedger && filteredPrs.length > 8
                         ? 'max-h-[21rem] overflow-y-auto'
                         : ''
@@ -301,17 +310,17 @@ export function CovenantsSection() {
                             href={pr.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="group flex min-h-[48px] flex-col gap-1 px-4 py-3 transition-colors hover:bg-surface sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                            className="group flex min-h-[48px] flex-col gap-1 px-4 py-3 transition-colors duration-150 hover:bg-surface/85 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                           >
-                            <span className="font-sans text-sm font-medium text-parchment group-hover:text-gold">
+                            <span className="font-sans text-sm font-medium text-parchment transition-colors group-hover:text-gold">
                               {pr.title}
                             </span>
                             <span className="flex shrink-0 items-center gap-3 font-sans text-xs text-muted-hi tabular-nums">
-                              <span className="border border-border bg-bg-2 px-2 py-0.5 text-gold/90">
+                              <span className="rounded-full border border-white/[0.1] bg-bg-2 px-2.5 py-0.5 text-gold/90">
                                 {pr.repo} #{pr.number}
                               </span>
                               {pr.mergedAt && <span>{pr.mergedAt}</span>}
-                              <ExternalLink className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                              <ExternalLink className="h-3.5 w-3.5 text-gold transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                             </span>
                           </a>
                         </li>
@@ -324,7 +333,7 @@ export function CovenantsSection() {
                       <button
                         type="button"
                         onClick={() => setExpandedLedger((prev) => !prev)}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center border border-gold/40 bg-bg-2 px-4 py-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-gold transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold hover:bg-surface active:scale-[0.97]"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-gold/35 bg-bg-2 px-4 py-2 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-gold transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold hover:bg-surface active:scale-[0.97]"
                       >
                         {expandedLedger
                           ? 'Collapse Ledger Scroll View'

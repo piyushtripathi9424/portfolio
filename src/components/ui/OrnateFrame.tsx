@@ -15,33 +15,18 @@ export function OrnateFrame({
 }: OrnateFrameProps) {
   return (
     <div
-      className={`stone-card relative border border-gold/25 transition-colors duration-300 ${
-        highlighted ? 'border-gold/55 shadow-[0_18px_50px_rgba(198,161,91,0.12)]' : ''
+      className={`stone-card relative overflow-hidden rounded-2xl border transition-[border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+        highlighted
+          ? 'border-gold/35 shadow-[0_22px_60px_rgba(0,0,0,0.55),0_0_40px_rgba(198,161,91,0.08)]'
+          : 'border-white/[0.08] hover:border-gold/30'
       } ${className}`}
     >
-      {/* Inner double-line frame */}
+      {/* Subtle top-edge luminous gold glaze */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-[6px] border transition-colors duration-300 ${
-          highlighted ? 'border-gold/55' : 'border-gold/25'
+        className={`pointer-events-none absolute inset-x-8 top-0 h-px ${
+          highlighted ? 'gold-hairline opacity-90' : 'bg-gradient-to-r from-transparent via-white/20 to-transparent'
         }`}
-      />
-      {/* Corner filigree ticks */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-gold/80"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-gold/80"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-gold/80"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-gold/80"
       />
       <div className={`relative z-10 ${innerClassName}`}>{children}</div>
     </div>

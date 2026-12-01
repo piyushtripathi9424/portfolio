@@ -1,7 +1,57 @@
+import { useId } from 'react';
 import { OrnateFrame } from '../components/ui/OrnateFrame';
 import { Section } from '../components/ui/Section';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { year1Data } from '../data/academics';
+
+function CgpaRing({ score, label }: { score: string; label: string }) {
+  const gradId = useId().replace(/:/g, '');
+  const numeric = Number.parseFloat(score);
+  const ratio = Number.isFinite(numeric) ? Math.max(0, Math.min(1, numeric / 10)) : 0;
+  const radius = 32;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference * (1 - ratio);
+
+  return (
+    <div className="relative flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl border border-gold/30 bg-bg/85 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <svg viewBox="0 0 80 80" className="h-16 w-16 -rotate-90" aria-hidden="true">
+        <circle
+          cx="40"
+          cy="40"
+          r={radius}
+          fill="none"
+          stroke="rgba(255,255,255,0.09)"
+          strokeWidth="5"
+        />
+        <circle
+          cx="40"
+          cy="40"
+          r={radius}
+          fill="none"
+          stroke={`url(#cgpa-grad-${gradId})`}
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={dashOffset}
+        />
+        <defs>
+          <linearGradient id={`cgpa-grad-${gradId}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#c46a35" />
+            <stop offset="100%" stopColor="#c6a15b" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pt-0.5 text-center">
+        <span className="font-display text-lg font-bold leading-none text-gold tabular-nums">
+          {score}
+        </span>
+        <span className="mt-1 font-sans text-[9px] font-semibold uppercase tracking-[0.12em] text-muted-hi">
+          {label}
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export function Year1Section() {
   return (
@@ -13,7 +63,7 @@ export function Year1Section() {
         intro={year1Data.intro}
       />
 
-      <div className="mt-8 grid gap-7 md:grid-cols-2">
+      <div className="mt-9 grid gap-7 md:grid-cols-2">
         {year1Data.tracks.map((track) => (
           <OrnateFrame
             key={track.id}
@@ -23,17 +73,17 @@ export function Year1Section() {
           >
             <div>
               {/* Eyebrow & Track Badge */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
                 <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ember">
                   {track.eyebrow}
                 </span>
-                <span className="border border-gold/30 bg-bg/85 px-2.5 py-0.5 font-sans text-[11px] font-medium text-gold/95">
+                <span className="rounded-full border border-gold/30 bg-bg/85 px-3 py-0.5 font-sans text-[11px] font-medium text-gold/95">
                   {track.badge}
                 </span>
               </div>
 
-              {/* Title + Headline CGPA Panel */}
-              <div className="mt-5 flex items-start justify-between gap-3 sm:gap-4">
+              {/* Title + Radial CGPA Gauge */}
+              <div className="mt-5 flex items-center justify-between gap-4">
                 <div className="min-w-0 flex-1">
                   <h3 className="heading-h3 text-parchment">{track.title}</h3>
                   <p className="mt-1.5 font-sans text-xs leading-relaxed text-muted-hi sm:text-sm">
@@ -41,26 +91,15 @@ export function Year1Section() {
                   </p>
                 </div>
 
-                <div className="min-w-[104px] shrink-0 border border-gold/45 bg-bg/90 px-3.5 py-2 text-center shadow-[inset_0_1px_0_rgba(198,161,91,0.16)] sm:min-w-[122px] sm:px-4 sm:py-2.5">
-                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-gold/90">
-                    {track.scoreLabel}
-                  </p>
-                  <p className="mt-0.5 font-display text-2xl font-bold tracking-[0.06em] text-gold tabular-nums sm:text-3xl">
-                    {track.overallCgpa}
-                  </p>
-                </div>
+                <CgpaRing score={track.overallCgpa} label="/ 10" />
               </div>
 
-              {/* Structured Sub-Metrics Grid */}
-              <dl className="mt-6 grid grid-cols-1 border border-border/85 bg-bg/75 sm:grid-cols-2">
-                {track.metrics.map((metric, idx, arr) => (
+              {/* Structured Sub-Metrics Bento Tiles */}
+              <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {track.metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className={`px-4 py-3 ${
-                      idx === arr.length - 1
-                        ? 'border-b-0'
-                        : 'border-b border-border/80 sm:border-b-0'
-                    } ${idx % 2 === 0 ? 'sm:border-r sm:border-border/80' : ''}`}
+                    className="rounded-xl border border-white/[0.08] bg-bg/75 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                   >
                     <dt className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-gold/90">
                       {metric.label}
@@ -74,7 +113,7 @@ export function Year1Section() {
             </div>
 
             {track.note && (
-              <p className="mt-5 border-t border-border/80 pt-3.5 font-sans text-xs leading-relaxed text-muted-hi tabular-nums">
+              <p className="mt-5 border-t border-white/[0.08] pt-3.5 font-sans text-xs leading-relaxed text-muted-hi tabular-nums">
                 {track.note}
               </p>
             )}
@@ -84,11 +123,11 @@ export function Year1Section() {
 
       {year1Data.leadership && (
         <OrnateFrame className="mt-7" innerClassName="p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
             <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ember">
               {year1Data.leadership.eyebrow}
             </span>
-            <span className="border border-gold/30 bg-bg/85 px-2.5 py-0.5 font-sans text-[11px] font-medium text-gold/95">
+            <span className="rounded-full border border-gold/30 bg-bg/85 px-3 py-0.5 font-sans text-[11px] font-medium text-gold/95">
               {year1Data.leadership.badge}
             </span>
           </div>
@@ -105,7 +144,7 @@ export function Year1Section() {
               {year1Data.leadership.sports.map((sport) => (
                 <span
                   key={sport}
-                  className="border border-border bg-bg/85 px-3 py-1 font-sans text-xs font-medium text-parchment/90"
+                  className="rounded-full border border-white/[0.1] bg-bg/85 px-3.5 py-1 font-sans text-xs font-medium text-parchment/90"
                 >
                   {sport}
                 </span>

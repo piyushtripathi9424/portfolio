@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ArrowRight, ChevronDown, Code2 } from 'lucide-react';
 import { BonfireGlow } from '../components/atmosphere/BonfireGlow';
 import { EmberCanvas } from '../components/atmosphere/EmberCanvas';
 import { FogLayer } from '../components/atmosphere/FogLayer';
-import { FlyingRaven, MiniDragon, MiniKnight } from '../components/creatures/MiniatureCreatures';
+import { FlyingRaven } from '../components/creatures/MiniatureCreatures';
 import { RuneButton } from '../components/ui/RuneButton';
 import { covenantsData } from '../data/covenants';
 import githubSnapshot from '../data/github.json';
@@ -215,44 +216,42 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
 
       {/* Layer 6: Rising Embers & Horizon Vignette */}
       <EmberCanvas intensity="hero" className="z-30" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-20 z-30 h-16 overflow-hidden">
-        <FlyingRaven className="opacity-75" />
-        <FlyingRaven late className="top-5 opacity-55" />
-      </div>
-      <div aria-hidden="true" className="pointer-events-none absolute right-[6%] top-20 z-30 hidden xl:block">
-        <MiniDragon
-          breath
-          flip
-          className="h-24 w-40 drop-shadow-[0_12px_22px_rgba(0,0,0,0.75)]"
-        />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-20 z-30 h-16 overflow-hidden opacity-70">
+        <FlyingRaven className="opacity-65" />
+        <FlyingRaven late className="top-5 opacity-45" />
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-28 bg-gradient-to-t from-bg via-bg/55 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-32 bg-gradient-to-t from-bg via-bg/65 to-transparent"
       />
 
       {/* Foreground Content */}
-      <div className="relative z-40 mx-auto flex w-full max-w-6xl flex-1 items-center px-5 pb-8 pt-22 sm:px-8 sm:pt-24 lg:px-10">
+      <div className="relative z-40 mx-auto flex w-full max-w-6xl flex-1 items-center px-5 pb-8 pt-26 sm:px-8 sm:pt-28 lg:px-10">
         <div className="w-full max-w-4xl">
-          <div className="max-w-2xl">
-            <p className="mb-4 inline-flex items-center gap-2 border border-gold/30 bg-bg/80 px-3 py-1.5 shadow-[inset_0_1px_0_rgba(198,161,91,0.16)] backdrop-blur-sm sm:gap-2.5 sm:px-3.5">
-              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ember" />
-              <span className="font-display text-[10px] font-semibold uppercase leading-snug tracking-[0.1em] text-gold sm:text-xs sm:tracking-[0.18em]">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, transform: 'translateY(10px)' }}
+            animate={{ opacity: 1, transform: 'translateY(0px)' }}
+            transition={{ duration: reducedMotion ? 0 : 0.36, ease: [0.23, 1, 0.32, 1] }}
+            className="max-w-2xl"
+          >
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-bg-2/80 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:gap-2.5 sm:px-4">
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-ember shadow-[0_0_8px_rgba(196,106,53,0.9)]" />
+              <span className="font-sans text-[11px] font-semibold uppercase leading-snug tracking-[0.14em] text-gold sm:text-xs">
                 {siteConfig.hero.roleLine}
               </span>
             </p>
 
             <h1
               id="hero-heading"
-              className="heading-h1 text-parchment drop-shadow-[0_8px_28px_rgba(0,0,0,0.98)]"
+              className="heading-h1 text-parchment drop-shadow-[0_10px_32px_rgba(0,0,0,0.95)]"
             >
               THE AGE OF FIRE{' '}
-              <span className="bg-gradient-to-r from-parchment via-gold to-ember bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-parchment via-[#efd39a] to-ember bg-clip-text text-transparent">
                 IS NOT OVER.
               </span>
             </h1>
 
-            <p className="mt-5 font-display text-lg font-semibold uppercase tracking-[0.14em] text-gold sm:text-xl">
+            <p className="mt-5 font-display text-lg font-semibold uppercase tracking-[0.16em] text-gold sm:text-xl">
               {siteConfig.hero.nameLine}
             </p>
 
@@ -260,33 +259,39 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
               {siteConfig.hero.tagline}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-end gap-4">
-              <div className="flex flex-wrap items-center gap-4">
-                <RuneButton href="#about" variant="ember">
-                  {siteConfig.hero.primaryCta}
-                </RuneButton>
-                <RuneButton href="#projects" variant="gold">
-                  {siteConfig.hero.secondaryCta}
-                </RuneButton>
-              </div>
-              <MiniKnight className="hidden h-22 w-16 sm:block" />
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <RuneButton href="#about" variant="ember">
+                {siteConfig.hero.primaryCta}
+              </RuneButton>
+              <RuneButton href="#projects" variant="gold">
+                {siteConfig.hero.secondaryCta}
+              </RuneButton>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Client Deliveries + Faction Seals + Core Stack Telemetry Strip */}
-          <div className="mt-8 inline-flex flex-col divide-y divide-gold/15 rounded-sm border border-gold/25 bg-bg/78 p-2 shadow-[0_12px_32px_rgba(0,0,0,0.65)] backdrop-blur-sm sm:flex-row sm:flex-wrap sm:items-center sm:divide-y-0 sm:gap-x-3 sm:gap-y-2 sm:px-3.5 sm:py-2 lg:flex-nowrap">
+          {/* 3-Card Bento Telemetry Strip */}
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, transform: 'translateY(12px)' }}
+            animate={{ opacity: 1, transform: 'translateY(0px)' }}
+            transition={{
+              duration: reducedMotion ? 0 : 0.36,
+              delay: reducedMotion ? 0 : 0.08,
+              ease: [0.23, 1, 0.32, 1],
+            }}
+            className="mt-9 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-3"
+          >
             <a
               href="#projects"
-              className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-xs px-2.5 py-2 transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-surface/65 active:scale-[0.98] sm:py-1.5"
+              className="group flex min-h-[60px] items-center gap-3 rounded-2xl border border-white/[0.1] bg-bg-2/75 px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gold/50 hover:bg-surface/85 active:scale-[0.98]"
             >
               <span
                 aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center border border-ember/60 bg-surface font-display text-xs font-bold text-ember tabular-nums"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-ember/50 bg-surface font-display text-xs font-bold text-ember tabular-nums"
               >
                 {String(projectsData.items.length).padStart(2, '0')}
               </span>
-              <span>
-                <span className="block whitespace-nowrap font-display text-xs font-semibold tracking-[0.06em] text-parchment group-hover:text-gold sm:text-sm">
+              <span className="min-w-0 flex-1">
+                <span className="block whitespace-nowrap font-display text-xs font-semibold tracking-[0.04em] text-parchment group-hover:text-gold">
                   Client Launches
                 </span>
                 <span className="block whitespace-nowrap font-sans text-xs text-muted-hi">
@@ -294,16 +299,14 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
                 </span>
               </span>
               <ArrowRight
-                className="ml-auto h-4 w-4 text-ember transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 sm:ml-0"
+                className="h-4 w-4 shrink-0 text-ember transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>
 
-            <span aria-hidden="true" className="hidden h-8 w-px bg-gold/25 sm:block" />
-
             <a
               href="#covenants"
-              className="group inline-flex min-h-[44px] shrink-0 items-center gap-3 rounded-xs px-2.5 py-2 transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-surface/65 active:scale-[0.98] sm:py-1.5"
+              className="group flex min-h-[60px] items-center gap-2.5 rounded-2xl border border-white/[0.1] bg-bg-2/75 px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gold/50 hover:bg-surface/85 active:scale-[0.98]"
             >
               <span className="flex shrink-0 items-center -space-x-2" aria-hidden="true">
                 {covenantsData.factions.map((faction) => (
@@ -311,14 +314,14 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
                     key={faction.id}
                     src={`${faction.emblemBasePath}-240.webp`}
                     alt=""
-                    width={36}
-                    height={36}
-                    className="h-9 w-9 rounded-full border border-gold/65 bg-bg object-cover shadow-md transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105"
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 rounded-full border border-gold/65 bg-bg object-cover shadow-md transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105"
                   />
                 ))}
               </span>
-              <span>
-                <span className="block whitespace-nowrap font-display text-xs font-semibold tracking-[0.06em] text-parchment group-hover:text-gold sm:text-sm">
+              <span className="min-w-0 flex-1">
+                <span className="block whitespace-nowrap font-display text-xs font-semibold tracking-[0.04em] text-parchment group-hover:text-gold">
                   {githubSnapshot.mergedCount} Merged PRs · 3 Orgs
                 </span>
                 <span className="block whitespace-nowrap font-sans text-xs text-muted-hi">
@@ -326,31 +329,35 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
                 </span>
               </span>
               <ArrowRight
-                className="ml-auto h-4 w-4 text-ember transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 sm:ml-0"
+                className="h-4 w-4 shrink-0 text-ember transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>
 
-            <span aria-hidden="true" className="hidden h-8 w-px bg-gold/25 lg:block" />
-
             <a
               href="#attributes"
-              className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-xs px-2.5 py-2 transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-surface/65 active:scale-[0.98] sm:py-1.5"
+              className="group flex min-h-[60px] items-center gap-3 rounded-2xl border border-white/[0.1] bg-bg-2/75 px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 hover:border-gold/50 hover:bg-surface/85 active:scale-[0.98]"
             >
-              <div>
-                <span className="block whitespace-nowrap font-display text-xs font-semibold tracking-[0.06em] text-parchment group-hover:text-gold sm:text-sm">
+              <span
+                aria-hidden="true"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-surface text-gold"
+              >
+                <Code2 className="h-4 w-4" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block whitespace-nowrap font-display text-xs font-semibold tracking-[0.04em] text-parchment group-hover:text-gold">
                   Full-Stack &amp; DSA
                 </span>
                 <span className="block whitespace-nowrap font-sans text-xs text-muted-hi">
                   C++ · TS · React · Python
                 </span>
-              </div>
+              </span>
               <ArrowRight
-                className="ml-auto h-4 w-4 text-gold transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 sm:ml-0"
+                className="h-4 w-4 shrink-0 text-gold transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>
-          </div>
+          </motion.div>
         </div>
       </div>
 
@@ -358,7 +365,7 @@ export function HeroSection({ onHeroAssetReady }: HeroSectionProps) {
       <div className="relative z-40 flex justify-center pb-5 sm:pb-7">
         <a
           href="#about"
-          className="group inline-flex min-h-[44px] flex-col items-center justify-center gap-1.5 rounded-sm border border-gold/20 bg-bg/55 px-5 py-1.5 text-center backdrop-blur-xs transition-[transform,color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-gold active:scale-[0.97] sm:border-transparent sm:bg-transparent sm:backdrop-blur-none"
+          className="group inline-flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-full border border-white/[0.1] bg-bg-2/65 px-5 py-1.5 text-center backdrop-blur-md transition-[transform,color,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold/45 hover:bg-surface/75 hover:text-gold active:scale-[0.97]"
         >
           <span className="font-display text-[11px] font-semibold uppercase tracking-[0.26em] text-gold drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] group-hover:text-parchment">
             {siteConfig.hero.scrollCue}

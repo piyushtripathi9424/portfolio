@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { RelicProject } from '../../types/portfolio';
 import { GitHubIcon } from './BrandIcons';
@@ -11,17 +11,43 @@ interface RelicCardProps {
 
 export function RelicCard({ project, featured = false }: RelicCardProps) {
   const [inspected, setInspected] = useState(false);
+  const spotRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
+    const spot = spotRef.current;
+    if (!spot) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = Math.round(event.clientX - rect.left);
+    const y = Math.round(event.clientY - rect.top);
+    spot.style.background = `radial-gradient(360px circle at ${x}px ${y}px, rgba(198, 161, 91, 0.14), transparent 70%)`;
+  };
 
   return (
     <article
       id={`project-${project.id}`}
-      className={`relic-tilt stone-card group relative flex h-full flex-col border border-gold/30 hover:border-gold/70 ${
+      onMouseMove={handleMouseMove}
+      className={`relic-tilt stone-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.1] hover:border-gold/55 ${
         featured ? 'lg:flex-row' : ''
       }`}
     >
+      {/* Fine-pointer edge spotlight overlay (isolated layer, zero child recalc) */}
+      <div
+        ref={spotRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100 motion-reduce:hidden"
+      />
+
       {/* Widescreen 2:1 Visual Showcase Plate */}
-      <div className={`relative overflow-hidden border-border bg-bg ${featured ? 'border-b lg:w-[46%] lg:border-b-0 lg:border-r' : 'border-b'}`}>
-        <picture className={`block w-full overflow-hidden ${featured ? 'aspect-[2/1] lg:aspect-auto lg:h-full lg:min-h-[320px]' : 'aspect-[2/1]'}`}>
+      <div
+        className={`relative z-10 overflow-hidden border-white/[0.08] bg-bg ${
+          featured ? 'border-b lg:w-[46%] lg:border-b-0 lg:border-r' : 'border-b'
+        }`}
+      >
+        <picture
+          className={`block w-full overflow-hidden ${
+            featured ? 'aspect-[2/1] lg:aspect-auto lg:h-full lg:min-h-[320px]' : 'aspect-[2/1]'
+          }`}
+        >
           <source
             type="image/avif"
             srcSet={`${project.imageBasePath}-480.avif 480w, ${project.imageBasePath}-800.avif 800w`}
@@ -39,27 +65,27 @@ export function RelicCard({ project, featured = false }: RelicCardProps) {
             height={400}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04] group-focus-within:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04] group-focus-within:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </picture>
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-bg/25 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/95 via-bg/20 to-transparent"
         />
 
-        <div className="absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2">
-          <span className="truncate border border-gold/55 bg-bg/95 px-2 py-0.5 font-display text-[10px] font-semibold uppercase tracking-[0.08em] text-gold">
+        <div className="absolute inset-x-3.5 bottom-3 flex items-center justify-between gap-2">
+          <span className="truncate rounded-full border border-gold/45 bg-bg/85 px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.08em] text-gold backdrop-blur-md">
             {project.realmTag}
           </span>
           {project.badgeLabel ? (
-            <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-ember/70 bg-bg/95 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-ember">
+            <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-ember/55 bg-bg/85 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-ember backdrop-blur-md">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ember" />
               {project.badgeLabel}
             </span>
           ) : (
             project.isDummySlot && (
-              <span className="shrink-0 whitespace-nowrap border border-border bg-bg/95 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-hi">
+              <span className="shrink-0 whitespace-nowrap rounded-full border border-white/15 bg-bg/85 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-hi backdrop-blur-md">
                 Reserved
               </span>
             )
@@ -68,10 +94,9 @@ export function RelicCard({ project, featured = false }: RelicCardProps) {
       </div>
 
       {/* Symmetrical Structured Details Container */}
-      <div className={`flex flex-1 flex-col p-5 sm:p-6 ${featured ? 'lg:w-[54%]' : ''}`}>
-        {/* Aligned Header & Summary Block */}
+      <div className={`relative z-10 flex flex-1 flex-col p-5 sm:p-6 ${featured ? 'lg:w-[54%]' : ''}`}>
         <div>
-          <h3 className="font-display text-lg font-semibold leading-snug tracking-[0.06em] text-parchment sm:text-xl lg:min-h-[3.5rem]">
+          <h3 className="font-display text-lg font-semibold leading-snug tracking-[0.05em] text-parchment sm:text-xl lg:min-h-[3.5rem]">
             {project.name}
           </h3>
           <p className="mt-2 font-sans text-sm leading-relaxed text-parchment/90 lg:min-h-[6.25rem]">
@@ -79,10 +104,10 @@ export function RelicCard({ project, featured = false }: RelicCardProps) {
           </p>
         </div>
 
-        {/* Equal-Height Framed Scope Box (eliminates floating/uneven margins) */}
+        {/* Equal-Height Framed Scope Box */}
         {project.highlights && project.highlights.length > 0 && (
-          <div className="mt-4 flex-1 border border-border/80 bg-bg/70 p-4">
-            <p className="border-b border-border/60 pb-2 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-gold/90">
+          <div className="mt-4 flex-1 rounded-xl border border-white/[0.07] bg-bg/65 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+            <p className="border-b border-white/[0.06] pb-2 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-gold/90">
               Delivered Scope
             </p>
             <ul className="mt-2.5 space-y-2">
@@ -93,7 +118,7 @@ export function RelicCard({ project, featured = false }: RelicCardProps) {
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-ember"
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ember"
                   />
                   <span>{bullet}</span>
                 </li>
@@ -102,17 +127,17 @@ export function RelicCard({ project, featured = false }: RelicCardProps) {
           </div>
         )}
 
-        {/* Fixed Bottom Anchor: Tech Stack + Architecture Notes + Action Buttons */}
+        {/* Fixed Bottom Anchor */}
         <div className="mt-4 flex flex-col gap-3">
           {project.technologies.length > 0 && (
             <ul
-              className="flex flex-wrap items-center gap-1.5 border border-border/60 bg-bg/45 px-3 py-2.5"
+              className="flex flex-wrap items-center gap-1.5 py-1"
               aria-label={`${project.name} technologies`}
             >
               {project.technologies.map((tech) => (
                 <li
                   key={tech}
-                  className="border border-border bg-bg-2 px-2 py-0.5 font-sans text-[11px] font-medium text-gold"
+                  className="rounded-full border border-white/[0.1] bg-bg/80 px-2.5 py-0.5 font-sans text-[11px] font-medium text-gold"
                 >
                   {tech}
                 </li>
@@ -120,7 +145,7 @@ export function RelicCard({ project, featured = false }: RelicCardProps) {
             </ul>
           )}
 
-          <div className="border-t border-border/75 pt-2">
+          <div className="border-t border-white/[0.08] pt-2">
             <button
               type="button"
               aria-expanded={inspected}
@@ -146,7 +171,7 @@ export function RelicCard({ project, featured = false }: RelicCardProps) {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="border-l-2 border-gold/45 bg-bg/85 py-2.5 pl-4 pr-3 font-lore text-base leading-relaxed text-muted-hi sm:text-lg">
+                <div className="rounded-r-xl border-l-2 border-gold/55 bg-bg/85 py-2.5 pl-4 pr-3 font-lore text-base leading-relaxed text-muted-hi sm:text-lg">
                   {project.artifactNotes}
                 </div>
               </div>
@@ -154,7 +179,7 @@ export function RelicCard({ project, featured = false }: RelicCardProps) {
           </div>
 
           {(project.liveUrl || project.repoUrl) && (
-            <div className="grid grid-cols-1 gap-2.5 border-t border-border pt-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2.5 border-t border-white/[0.08] pt-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {project.liveUrl && (
                 <RuneButton
                   href={project.liveUrl}

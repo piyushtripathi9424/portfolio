@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Check, Copy, Download, Mail } from 'lucide-react';
 import { BonfireGlow } from '../components/atmosphere/BonfireGlow';
 import { EmberCanvas } from '../components/atmosphere/EmberCanvas';
@@ -109,7 +110,7 @@ export function SummonSection() {
               </p>
 
               {/* Copyable Electronic Mail Plate */}
-              <div className="mt-6 border border-gold/30 bg-bg/85 p-4">
+              <div className="mt-6 rounded-xl border border-gold/25 bg-bg/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
                 <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-gold/90">
                   Direct Email Address
                 </p>
@@ -117,7 +118,7 @@ export function SummonSection() {
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center border border-gold/30 bg-surface text-ember"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-surface text-ember"
                     >
                       <Mail className="h-4 w-4" />
                     </span>
@@ -130,19 +131,35 @@ export function SummonSection() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-live="polite"
-                    className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 border border-gold/45 bg-surface px-3.5 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-gold transition-[transform,border-color,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold hover:bg-charcoal hover:text-parchment active:scale-[0.97]"
+                    className="inline-flex min-h-[44px] min-w-[138px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-gold/40 bg-surface px-3.5 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-gold transition-[transform,border-color,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold hover:bg-charcoal hover:text-parchment active:scale-[0.97]"
                   >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-ember" aria-hidden="true" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copy Address</span>
-                      </>
-                    )}
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      {copied ? (
+                        <motion.span
+                          key="copied"
+                          initial={{ opacity: 0, transform: 'scale(0.92)' }}
+                          animate={{ opacity: 1, transform: 'scale(1)' }}
+                          exit={{ opacity: 0, transform: 'scale(0.92)' }}
+                          transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+                          className="inline-flex items-center gap-2"
+                        >
+                          <Check className="h-3.5 w-3.5 text-ember" aria-hidden="true" />
+                          <span>Copied</span>
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="copy"
+                          initial={{ opacity: 0, transform: 'scale(0.92)' }}
+                          animate={{ opacity: 1, transform: 'scale(1)' }}
+                          exit={{ opacity: 0, transform: 'scale(0.92)' }}
+                          transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+                          className="inline-flex items-center gap-2"
+                        >
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Copy Address</span>
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
                   </button>
                 </div>
               </div>
@@ -209,12 +226,12 @@ export function SummonSection() {
                       href={channel.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="group flex min-h-[54px] items-center justify-between gap-3 border border-border/85 bg-bg/85 px-4 py-2.5 transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold/70 hover:bg-surface active:scale-[0.98]"
+                      className="group flex min-h-[54px] items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-bg/80 px-4 py-2.5 transition-[transform,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-gold/65 hover:bg-surface active:scale-[0.98]"
                     >
                       <span className="flex min-w-0 items-center gap-3">
                         <span
                           aria-hidden="true"
-                          className="flex h-9 w-9 shrink-0 items-center justify-center border border-gold/25 bg-surface text-gold transition-colors group-hover:border-ember/60 group-hover:text-ember"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/25 bg-surface text-gold transition-colors group-hover:border-ember/60 group-hover:text-ember"
                         >
                           <Icon className="h-4 w-4" />
                         </span>
