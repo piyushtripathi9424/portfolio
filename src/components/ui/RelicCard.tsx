@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useState } from 'react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { RelicProject } from '../../types/portfolio';
 import { GitHubIcon } from './BrandIcons';
@@ -6,201 +6,183 @@ import { RuneButton } from './RuneButton';
 
 interface RelicCardProps {
   project: RelicProject;
+  featured?: boolean;
 }
 
-export function RelicCard({ project }: RelicCardProps) {
-  const [notesOpen, setNotesOpen] = useState(false);
-  const notesPanelId = useId();
-  const spotRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef(0);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse' || !spotRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
-    frameRef.current = window.requestAnimationFrame(() => {
-      if (spotRef.current) {
-        spotRef.current.style.background = `radial-gradient(280px circle at ${x.toFixed(1)}px ${y.toFixed(
-          1,
-        )}px, rgba(86, 204, 242, 0.14), rgba(184, 242, 110, 0.05) 45%, transparent 72%)`;
-        spotRef.current.style.opacity = '1';
-      }
-    });
-  };
-
-  const handlePointerLeave = () => {
-    if (frameRef.current) {
-      window.cancelAnimationFrame(frameRef.current);
-      frameRef.current = 0;
-    }
-    if (spotRef.current) {
-      spotRef.current.style.opacity = '0';
-    }
-  };
+export function RelicCard({ project, featured = false }: RelicCardProps) {
+  const [inspected, setInspected] = useState(false);
 
   return (
     <article
       id={`project-${project.id}`}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className="hud-panel hud-lift group relative flex h-full flex-col overflow-hidden rounded-[3px]"
+      className={`relic-tilt stone-card group relative flex h-full flex-col border border-gold/30 hover:border-gold/70 ${
+        featured ? 'lg:flex-row' : ''
+      }`}
     >
-      {/* Top luminous gradient hairline & registration ticks */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[1.5px] bg-gradient-to-r from-transparent via-lime/65 to-transparent"
-      />
-      <span
-        ref={spotRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300"
-      />
-
-      {/* Top Artwork Viewport */}
-      <div className="relative overflow-hidden border-b border-border/80 bg-[#040B17]">
-        <picture className="block">
+      {/* Widescreen 2:1 Visual Showcase Plate */}
+      <div className={`relative overflow-hidden border-border bg-bg ${featured ? 'border-b lg:w-[46%] lg:border-b-0 lg:border-r' : 'border-b'}`}>
+        <picture className={`block w-full overflow-hidden ${featured ? 'aspect-[2/1] lg:aspect-auto lg:h-full lg:min-h-[320px]' : 'aspect-[2/1]'}`}>
           <source
             type="image/avif"
             srcSet={`${project.imageBasePath}-480.avif 480w, ${project.imageBasePath}-800.avif 800w`}
-            sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 94vw"
+            sizes="(max-width: 768px) 100vw, 50vw"
           />
           <source
             type="image/webp"
             srcSet={`${project.imageBasePath}-480.webp 480w, ${project.imageBasePath}-800.webp 800w`}
-            sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 94vw"
+            sizes="(max-width: 768px) 100vw, 50vw"
           />
           <img
             src={`${project.imageBasePath}.jpg`}
             alt={project.imageAlt}
             width={800}
-            height={600}
+            height={400}
             loading="lazy"
             decoding="async"
-            className="aspect-[4/3] w-full object-cover transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:scale-[1.04]"
+            className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04] group-focus-within:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </picture>
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06152B] via-[#06152B]/25 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-bg/25 to-transparent"
         />
 
-        <div className="absolute inset-x-3.5 bottom-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-[2px] border border-cyan/35 bg-[#051022]/88 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-cyan backdrop-blur-sm">
+        <div className="absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2">
+          <span className="truncate border border-gold/55 bg-bg/95 px-2 py-0.5 font-display text-[10px] font-semibold uppercase tracking-[0.08em] text-gold">
             {project.realmTag}
           </span>
-          {project.badgeLabel && (
-            <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-lime/50 bg-[#051022]/90 px-2.5 py-1 font-pixel text-[9px] uppercase tracking-[0.16em] text-lime backdrop-blur-sm">
-              <span aria-hidden="true" className="h-1.5 w-1.5 bg-lime" />
+          {project.badgeLabel ? (
+            <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-ember/70 bg-bg/95 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-ember">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ember" />
               {project.badgeLabel}
             </span>
+          ) : (
+            project.isDummySlot && (
+              <span className="shrink-0 whitespace-nowrap border border-border bg-bg/95 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-hi">
+                Reserved
+              </span>
+            )
           )}
         </div>
       </div>
 
-      {/* Card Body */}
-      <div className="relative z-20 flex flex-1 flex-col p-6">
-        <h3 className="font-display text-lg font-bold uppercase leading-snug tracking-[0.04em] text-parchment sm:text-xl">
-          {project.name}
-        </h3>
+      {/* Symmetrical Structured Details Container */}
+      <div className={`flex flex-1 flex-col p-5 sm:p-6 ${featured ? 'lg:w-[54%]' : ''}`}>
+        {/* Aligned Header & Summary Block */}
+        <div>
+          <h3 className="font-display text-lg font-semibold leading-snug tracking-[0.06em] text-parchment sm:text-xl lg:min-h-[3.5rem]">
+            {project.name}
+          </h3>
+          <p className="mt-2 font-sans text-sm leading-relaxed text-parchment/90 lg:min-h-[6.25rem]">
+            {project.description}
+          </p>
+        </div>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-muted-hi">{project.description}</p>
-
+        {/* Equal-Height Framed Scope Box (eliminates floating/uneven margins) */}
         {project.highlights && project.highlights.length > 0 && (
-          <div className="mt-4 rounded-[2px] border border-border/80 bg-[#051022]/75 p-4">
-            <p className="font-pixel text-[9px] uppercase tracking-[0.18em] text-cyan">
+          <div className="mt-4 flex-1 border border-border/80 bg-bg/70 p-4">
+            <p className="border-b border-border/60 pb-2 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-gold/90">
               Delivered Scope
             </p>
-            <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-muted-hi">
-              {project.highlights.map((highlight) => (
-                <li key={highlight} className="flex items-start gap-2.5">
+            <ul className="mt-2.5 space-y-2">
+              {project.highlights.map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-start gap-2.5 font-sans text-xs leading-relaxed text-parchment/85 sm:text-sm"
+                >
                   <span
                     aria-hidden="true"
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-lime"
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-ember"
                   />
-                  <span>{highlight}</span>
+                  <span>{bullet}</span>
                 </li>
               ))}
             </ul>
           </div>
         )}
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-[2px] border border-border bg-[#061428] px-2.5 py-1 font-mono text-[11px] text-muted-hi"
+        {/* Fixed Bottom Anchor: Tech Stack + Architecture Notes + Action Buttons */}
+        <div className="mt-4 flex flex-col gap-3">
+          {project.technologies.length > 0 && (
+            <ul
+              className="flex flex-wrap items-center gap-1.5 border border-border/60 bg-bg/45 px-3 py-2.5"
+              aria-label={`${project.name} technologies`}
             >
-              {tech}
-            </span>
-          ))}
-        </div>
+              {project.technologies.map((tech) => (
+                <li
+                  key={tech}
+                  className="border border-border bg-bg-2 px-2 py-0.5 font-sans text-[11px] font-medium text-gold"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          )}
 
-        {/* Smooth CSS Grid Accordion */}
-        <div className="mt-auto pt-5">
-          <div className="border-t border-border/80 pt-3">
+          <div className="border-t border-border/75 pt-2">
             <button
               type="button"
-              onClick={() => setNotesOpen((prev) => !prev)}
-              aria-expanded={notesOpen}
-              aria-controls={notesPanelId}
-              className="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cyan transition-colors hover:text-lime"
+              aria-expanded={inspected}
+              aria-controls={`artifact-lore-${project.id}`}
+              onClick={() => setInspected((prev) => !prev)}
+              className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between font-display text-xs font-semibold uppercase tracking-[0.14em] text-gold transition-[transform,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-ember active:scale-[0.98]"
             >
-              <span>{notesOpen ? 'Hide Architecture Notes' : 'Architecture Notes'}</span>
+              <span>{inspected ? 'Hide Architecture Notes' : 'Architecture Notes'}</span>
               <ChevronDown
-                className={`h-4 w-4 transition-transform duration-200 [transition-timing-function:var(--ease-out)] ${
-                  notesOpen ? 'rotate-180 text-lime' : ''
+                className={`h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                  inspected ? 'rotate-180 text-ember' : 'rotate-0 text-gold'
                 }`}
                 aria-hidden="true"
               />
             </button>
 
             <div
-              id={notesPanelId}
-              aria-hidden={!notesOpen}
-              className="grid transition-[grid-template-rows,opacity] duration-250 [transition-timing-function:var(--ease-out)]"
-              style={{
-                gridTemplateRows: notesOpen ? '1fr' : '0fr',
-                opacity: notesOpen ? 1 : 0,
-              }}
+              id={`artifact-lore-${project.id}`}
+              aria-hidden={!inspected}
+              inert={!inspected}
+              className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+                inspected ? 'mt-2 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+              }`}
             >
               <div className="overflow-hidden">
-                <p className="mt-2 rounded-[2px] border border-border/80 bg-[#051022]/85 p-3.5 text-xs leading-relaxed text-muted-hi">
+                <div className="border-l-2 border-gold/45 bg-bg/85 py-2.5 pl-4 pr-3 font-lore text-base leading-relaxed text-muted-hi sm:text-lg">
                   {project.artifactNotes}
-                </p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            {project.liveUrl && (
-              <RuneButton
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="primary"
-                className="flex-1"
-              >
-                <span>Live Site</span>
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </RuneButton>
-            )}
-            {project.repoUrl && (
-              <RuneButton
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-                className="flex-1"
-              >
-                <GitHubIcon className="h-4 w-4" aria-hidden="true" />
-                <span>Source Code</span>
-              </RuneButton>
-            )}
-          </div>
+          {(project.liveUrl || project.repoUrl) && (
+            <div className="grid grid-cols-1 gap-2.5 border-t border-border pt-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {project.liveUrl && (
+                <RuneButton
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="ember"
+                  size="compact"
+                  className="w-full"
+                >
+                  <span>Live Site</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </RuneButton>
+              )}
+              {project.repoUrl && (
+                <RuneButton
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="gold"
+                  size="compact"
+                  className="w-full"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>Source Code</span>
+                </RuneButton>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </article>

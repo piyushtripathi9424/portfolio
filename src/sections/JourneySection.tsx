@@ -5,11 +5,11 @@ import { journeyData } from '../data/journey';
 
 export function JourneySection() {
   return (
-    <Section id="journey" titleId="journey-heading" className="bg-[#07152B]">
+    <Section id="journey" tone="alt" labelledBy="journey-heading">
       <SectionHeading
-        titleId="journey-heading"
+        id="journey-heading"
         label={journeyData.label}
-        heading={journeyData.heading}
+        title={journeyData.heading}
         intro={journeyData.intro}
       />
 

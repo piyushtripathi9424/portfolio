@@ -1,52 +1,59 @@
+import { MiniDragon, MiniGuard, MiniKnight } from '../creatures/MiniatureCreatures';
+import { EngravedDivider } from './BrandIcons';
+
+type Companion = 'knight' | 'guard' | 'dragon' | 'none';
+
 interface SectionHeadingProps {
+  id: string;
   label: string;
-  heading: string;
-  titleId: string;
+  title: string;
   intro?: string;
   align?: 'left' | 'center';
+  companion?: Companion;
 }
 
 export function SectionHeading({
+  id,
   label,
-  heading,
-  titleId,
+  title,
   intro,
   align = 'left',
+  companion = 'none',
 }: SectionHeadingProps) {
-  const isCentered = align === 'center';
+  const centered = align === 'center';
 
   return (
-    <div className={isCentered ? 'mx-auto mb-12 max-w-2xl text-center' : 'mb-12 max-w-2xl'}>
-      <div
-        className={`inline-flex items-center gap-2 rounded-[3px] border border-cyan/30 bg-[#081C36]/90 px-3 py-1 ${
-          isCentered ? 'justify-center' : ''
-        }`}
-      >
-        <span aria-hidden="true" className="h-1.5 w-1.5 bg-lime" />
-        <p className="font-pixel text-[10px] font-medium uppercase tracking-[0.2em] text-cyan">
-          {label}
-        </p>
+    <header className={centered ? 'mx-auto max-w-3xl text-center' : 'max-w-4xl'}>
+      <div className={`flex items-end gap-3 sm:gap-4 ${centered ? 'justify-center' : ''}`}>
+        {companion === 'knight' && (
+          <MiniKnight className="mb-1 hidden h-[68px] w-[50px] shrink-0 sm:block" />
+        )}
+        {companion === 'guard' && (
+          <MiniGuard className="mb-1 hidden h-[68px] w-[50px] shrink-0 sm:block" />
+        )}
+        <div className={centered ? 'min-w-0 text-center' : 'min-w-0'}>
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.24em] text-gold sm:text-sm">
+            {label}
+          </p>
+          <h2 id={id} className="heading-h2 mt-2 text-parchment">
+            {title}
+          </h2>
+        </div>
+        {companion === 'dragon' && (
+          <MiniDragon
+            breath
+            className="mb-0.5 hidden h-[68px] w-[112px] shrink-0 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)] sm:block"
+          />
+        )}
       </div>
-
-      <h2
-        id={titleId}
-        className="mt-4 font-display text-2xl font-bold uppercase tracking-[0.04em] text-parchment sm:text-4xl sm:tracking-[0.06em]"
-      >
-        {heading}
-      </h2>
-
-      <div
-        aria-hidden="true"
-        className={`mt-4 flex items-center gap-2 ${isCentered ? 'mx-auto justify-center' : ''}`}
-      >
-        <span className="h-[2px] w-14 bg-gradient-to-r from-lime to-cyan" />
-        <span className="h-1.5 w-1.5 rotate-45 border border-lime bg-[#08172E]" />
-        <span className="h-px w-24 bg-sky-200/18" />
+      <div className={`mt-4 flex ${centered ? 'justify-center' : 'justify-start'}`}>
+        <EngravedDivider className="w-44 sm:w-56" />
       </div>
-
       {intro && (
-        <p className="mt-4 text-sm leading-relaxed text-muted-hi sm:text-base">{intro}</p>
+        <p className="lore-text mt-4 text-parchment/90">
+          {intro}
+        </p>
       )}
-    </div>
+    </header>
   );
 }
